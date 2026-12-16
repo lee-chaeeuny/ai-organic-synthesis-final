@@ -1,0 +1,27 @@
+# 비밀값 — 절대 커밋하지 말 것
+.env
+*.key
+*_secret*
+
+# 모델 가중치 / 체크포인트 (용량이 큼)
+*.pt
+*.bin
+*.ckpt
+*.onnx
+*.hdf5
+*.pb
+checkpoint-*/
+trained_models/
+outputs/
+aizynth_data/*.onnx
+aizynth_data/*.csv.gz
+aizynth_data/*.hdf5
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store

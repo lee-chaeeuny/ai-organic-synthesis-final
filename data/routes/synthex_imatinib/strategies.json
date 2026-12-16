@@ -1,0 +1,8 @@
+{
+  "origin": "generated",
+  "strategies": [
+    "Assemble the scaffold via amide coupling between 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride and 4-methyl-N1-(4-(pyridin-3-yl)pyrimidin-2-yl)benzene-1,3-diamine.",
+    "Construct the central pyrimidine core via condensation of 3-(dimethylamino)-1-(pyridin-3-yl)prop-2-en-1-one with N-(2-methyl-5-(4-((4-methylpiperazin-1-yl)methyl)benzamido)phenyl)guanidine under basic conditions.",
+    "Form the aryl C-N bond via Buchwald-Hartwig amination or nucleophilic aromatic substitution between 2-chloro-4-(pyridin-3-yl)pyrimidine and N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide."
+  ]
+}

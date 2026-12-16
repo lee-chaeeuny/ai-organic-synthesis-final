@@ -1,0 +1,28 @@
+반응번호,반응유형,순위,촉매/리간드,용매1,용매2,시약1,시약2,점수,반응SMILES
+rxn000,SNAr (염소 이탈기),1,,DMF,,DIPEA,,-2.691,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N.Clc1nccc(-c2cccnc2)n1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn000,SNAr (염소 이탈기),2,,"1,4-다이옥산",,p-TsOH,물,-3.071,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N.Clc1nccc(-c2cccnc2)n1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn000,SNAr (염소 이탈기),3,,THF,,수소화나트륨(NaH),,-3.628,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N.Clc1nccc(-c2cccnc2)n1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn001,아미드 결합 형성,1,,톨루엔,,트라이메틸알루미늄(AlMe3),,-0.868,COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccc(N)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N
+rxn001,아미드 결합 형성,2,,메탄올,,,,-3.003,COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccc(N)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N
+rxn001,아미드 결합 형성,3,,메탄올,,소듐메톡사이드,,-3.382,COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccc(N)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N
+rxn002,아미드 결합 형성,1,,DMF,,DIPEA,HATU,-2.576,CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.Cc1ccc(N)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N
+rxn002,아미드 결합 형성,2,,DMF,,CDI,,-2.799,CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.Cc1ccc(N)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N
+rxn002,아미드 결합 형성,3,,DMF,,트라이에틸아민,HATU,-3.533,CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.Cc1ccc(N)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N
+rxn003,SNAr (설폭사이드 이탈기),1,,아이소프로판올,,p-TsOH,물,-2.098,CS(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn003,SNAr (설폭사이드 이탈기),2,,아이소프로판올,,TFA,,-2.329,CS(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn003,SNAr (설폭사이드 이탈기),3,,아이소프로판올,,,,-2.514,CS(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn004,싸이오에터 산화 (mCPBA),1,,다이클로로메탄,,,,-1.202,CSc1nccc(-c2cccnc2)n1.O=C(OO)c1cccc(Cl)c1>>CS(=O)c1nccc(-c2cccnc2)n1
+rxn004,싸이오에터 산화 (mCPBA),2,,클로로포름,,,,-2.036,CSc1nccc(-c2cccnc2)n1.O=C(OO)c1cccc(Cl)c1>>CS(=O)c1nccc(-c2cccnc2)n1
+rxn004,싸이오에터 산화 (mCPBA),3,,다이클로로메탄,,수산화나트륨,,-2.477,CSc1nccc(-c2cccnc2)n1.O=C(OO)c1cccc(Cl)c1>>CS(=O)c1nccc(-c2cccnc2)n1
+rxn005,SNAr (설폰 이탈기),1,,아이소프로판올,,,,-2.103,CS(=O)(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn005,SNAr (설폰 이탈기),2,,아이소프로판올,,p-TsOH,물,-2.212,CS(=O)(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn005,SNAr (설폰 이탈기),3,,아이소프로판올,,TFA,,-2.862,CS(=O)(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn006,Buchwald-Hartwig 아민화,1,,"1,4-다이옥산",,Xantphos,탄산세슘,-2.056,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br.Nc1nccc(-c2cccnc2)n1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn006,Buchwald-Hartwig 아민화,2,,"1,4-다이옥산",,탄산세슘,,-2.498,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br.Nc1nccc(-c2cccnc2)n1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn006,Buchwald-Hartwig 아민화,3,,"1,4-다이옥산",,아세트산칼륨,,-2.499,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br.Nc1nccc(-c2cccnc2)n1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1
+rxn007,아미드 결합 형성,1,,톨루엔,,트라이메틸알루미늄(AlMe3),,-0.771,COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccc(N)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br
+rxn007,아미드 결합 형성,2,,메탄올,톨루엔,트라이메틸알루미늄(AlMe3),,-2.289,COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccc(N)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br
+rxn007,아미드 결합 형성,3,,THF,,아이소프로필마그네슘클로라이드,,-3.211,COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccc(N)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br
+rxn008,아미드 결합 형성,1,,염화티오닐(SOCl2),,트라이에틸아민,,-2.294,CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.Cc1ccc(N)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br
+rxn008,아미드 결합 형성,2,,DMF,,트라이에틸아민,HATU,-2.656,CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.Cc1ccc(N)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br
+rxn008,아미드 결합 형성,3,,DMF,,DIPEA,HATU,-2.963,CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.Cc1ccc(N)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br

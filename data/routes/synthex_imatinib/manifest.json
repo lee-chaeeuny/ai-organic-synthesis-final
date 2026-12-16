@@ -1,0 +1,154 @@
+{
+  "format_version": "run-manifest-1.0",
+  "run_id": "b640d364cb585da2",
+  "target": "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1",
+  "target_id": "imatinib",
+  "constraint": null,
+  "input_sha256": "425c1a9c5b2a35bbae0406668e5c71a0690790d6d748f5da23ab7b44b0834938",
+  "config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.7-flash",
+      "use_vertex_ai": false,
+      "timeout_seconds": 600.0,
+      "max_attempts": 3,
+      "thinking_level": null
+    },
+    "agents": {
+      "strategy_count": 3,
+      "route_step_limit": 25,
+      "route_proposal_attempts": 3,
+      "edit_iteration_limit": 6,
+      "editor_turn_limit": 60,
+      "strategy_temperature": 0.1,
+      "route_temperature": 0.3,
+      "critic_temperature": 0.1,
+      "editor_temperature": 0.3,
+      "analyst_temperature": 0.3,
+      "strategy_thinking_level": null,
+      "route_thinking_level": "medium",
+      "critic_thinking_level": "medium",
+      "editor_thinking_level": "medium",
+      "analyst_thinking_level": null
+    },
+    "completion": {
+      "enabled": true,
+      "aizynthfinder_config": "/Users/leechaeeun/synthesis_project/aizynth_data/config.yml",
+      "stocks": null,
+      "expansion_policies": null,
+      "filter_policies": null,
+      "budget": {
+        "max_transforms": 6,
+        "iteration_limit": 500,
+        "time_limit": 1200,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": null
+  },
+  "config_sha256": "88d3f6450139757931dacb8640585ab2dd904c6a2c65c47d0aad411b7f2f1da8",
+  "code_revision": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+  "dependency_versions": {
+    "synthex": "0.1.0",
+    "aizynthfinder": "4.4.1",
+    "google-genai": "1.75.0",
+    "pydantic": "2.13.4",
+    "rdkit": "2023.9.6"
+  },
+  "dependency_lock_sha256": "18cfbdff277ea7ec6b65132f77c1370c345873d0ae5aace7444e562e9c900f8b",
+  "provider": "gemini",
+  "model": "gemini-3.7-flash",
+  "prompt_versions": {
+    "strategy_generator": "strategy-generator-v1",
+    "route_builder": "route-builder-reactionjson-v2",
+    "critic": "critic-v2-atom-accounting",
+    "editor": "editor-v1",
+    "analyst": "analyst-v1"
+  },
+  "prompt_sha256": {
+    "strategy_generator": "1357100a1e2e13cf8c98c2388c213c061384573e9dec13c2a7a60c56c45226fb",
+    "route_builder": "71395d2ae33f8170627c26bb3f2e20edd37ae3ada2b6a47a7a1b06937ca4c76f",
+    "critic": "d9427d05be57c3d5649c811f0a4be0ad64de683985be7865c16fca6b675c4089",
+    "editor": "42cab75931032edd136585c4d6f4efa56f259a40045154143bf16c6cfbd284ed",
+    "analyst": "d0b8323c1bdffbe0ee6a2cc28cd0a984ec20b127e5c296bdaea6d53c683e871f"
+  },
+  "external_assets": {
+    "aizynthfinder_config": "9a242b886ed664f3b62b4e8e7d40d32980a15268af94d0f0ae1bff9bb7c6ac12"
+  },
+  "stage_configs": {
+    "strategies": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.7-flash",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 3,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 3,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 3,
+        "edit_iteration_limit": 6,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "medium",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": true,
+        "aizynthfinder_config": "/Users/leechaeeun/synthesis_project/aizynth_data/config.yml",
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    }
+  },
+  "stage_config_sha256": {
+    "strategies": "88d3f6450139757931dacb8640585ab2dd904c6a2c65c47d0aad411b7f2f1da8"
+  },
+  "llm_usage": {
+    "calls": 1,
+    "input_tokens": 450,
+    "cached_input_tokens": 0,
+    "output_tokens": 210,
+    "thought_tokens": 831,
+    "total_tokens": 1491
+  },
+  "stage_durations_seconds": {
+    "strategies": 161.260558
+  },
+  "status": "running",
+  "current_stage": "strategies",
+  "completed_stages": [
+    "strategies"
+  ],
+  "artifacts": {
+    "strategies": {
+      "path": "strategies.json",
+      "sha256": "75adb9e93e33602ca438ca284b2c0c607af60f74369ffc08f470410714810891",
+      "parent_sha256": null
+    }
+  },
+  "failure": null,
+  "created_at": "2026-12-16T17:43:34.372850+00:00",
+  "updated_at": "2026-12-16T17:46:15.681656+00:00"
+}
