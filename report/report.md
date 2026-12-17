@@ -1,55 +1,40 @@
 # 이매티닙(Imatinib) 합성 경로·조건·산출율 예측 보고서
 
+![이매티닙 구조](figures/01_target_imatinib.png)
+
 ## 1. 서론
 
-이매티닙(Imatinib)의 합성 경로, 반응 조건, 산출율(수율)을 인공지능 모델로 예측하였다. 합성 경로 예측에는 AiZynthFinder와 SynthEx를, 반응 조건 예측에는 Parrot을, 산출율 예측에는 Yield-BERT와 DRFP + 랜덤 포레스트를 사용하였다. ASKCOS context_recommender는 실행하지 않았다. 목표 물질의 구조는 그림 1에 제시하였다.
-
-![이매티닙 구조](figures/01_target_imatinib.png)
+이 보고서는 이매티닙(Imatinib)의 합성 경로, 반응 조건, 산출율을 인공지능 모델로 예측한 결과를 정리한다. 합성 경로 예측에는 AiZynthFinder와 SynthEx를, 반응 조건 예측에는 ASKCOS context_recommender와 Parrot을, 산출율 예측에는 Yield-BERT와 DRFP+랜덤 포레스트를 사용했다. 예측 결과는 모델의 학습 범위와 입력 구성 적합성에 따라 적용 가능 여부를 판정하여 보고했다.
 
 ## 2. 대상 물질 선정
 
-주 분석 대상은 이매티닙이다. 선정 근거는 반응 유형의 다양성과 수율 예측 모델과의 정합성을 고려한 결과이다. 대조군으로 오셀타미비르(Oseltamivir)가 선정 근거에 포함되었으나, 이 보고서에서는 오셀타미비르의 모델 출력이 결과에 포함되지 않아 분석 대상으로 다루지 않았다.
+이매티닙을 주 분석 대상으로 선정한 이유는 다음과 같다.
 
-| 역할 | 물질 | 분자식 | MW | 고리 | 입체중심 |
-|---|---|---|---|---|---|
-| 주 분석 대상 | Imatinib (이매티닙) | C29H31N7O | 493.6 | 5 | 0 |
-| 대조군 (미분석) | Oseltamivir (오셀타미비르) | C16H28N2O4 | 312.4 | 1 | 3 |
+이매티닙은 BCR-ABL 티로신 키나아제를 선택적으로 저해하는 표적 항암제로, 만성골수성백혈병 치료에 사용된다. 합성 경로 예측의 대상으로서 실질적인 의약화학적 중요성을 갖는다.
+
+이매티닙 분자에는 아미드 결합 형성, 방향족 아민화, N-알킬화라는 서로 성격이 다른 세 가지 결합 형성 반응이 포함되어 있다. 반응 유형이 다양할수록 합성 조건 예측 모델이 반응별로 서로 다른 조건을 제시하게 되어, 모델 출력의 타당성을 비교·평가할 수 있는 근거가 늘어난다.
+
+산출율 예측 모델 중 Yield-BERT는 Buchwald-Hartwig 아민화 반응의 고속 실험 데이터셋으로 학습되었다. 이매티닙 합성 경로에 방향족 아민화 단계가 포함되므로, 산출율 예측이 모델의 학습 도메인 내에서 수행될 가능성이 있다. 이는 예측값의 신뢰 구간을 논의할 수 있게 해 준다.
+
+이매티닙은 입체중심이 없고, 제네릭 의약품으로서 합성 특허가 다수 공개되어 있어 USPTO 기반 반응 데이터에 유사 반응이 충분히 포함되어 있을 것으로 판단된다. 템플릿 기반 역합성 모델이 경로를 탐색하지 못해 결과가 공집합이 되는 위험이 낮다.
 
 ## 3. 방법
 
-합성 경로, 조건, 산출율 예측에 총 여섯 모델을 사용하였다. 각 모델의 역할과 실행 여부는 표 1과 같다. ASKCOS context_recommender는 컨테이너 기동 후 추론이 기동하지 않아 실행하지 않았다. SynthEx는 경로 생성까지 완료하였으나 analyses 단계는 중단되었다.
+합성 경로, 반응 조건, 산출율 예측에 사용한 모델은 모두 여섯이며, 이 프로젝트에서는 여섯 모델 전부를 실행했다.
 
-표 1의 모델 목록에는 실행하지 않은 모델도 포함한다. 반응 조건 데이터 검토 중 `rxn004`에서 3-클로로과벤조산(mCPBA)과 수산화나트륨이 함께 제시된 후보가 확인되었으며, 이는 과산이 염기와 반응해 산화제로 쓰이지 못하는 조합이다.
+합성 경로 예측 모델은 AiZynthFinder와 SynthEx다. AiZynthFinder는 목표 SMILES와 설정 파일(config.yml)을 입력받아 확장 정책(uspto)과 재고(zinc)로 경로 트리를 탐색하고, 탐색 통계와 정방향 반응 목록을 출력한다. SynthEx는 목표 SMILES를 입력받아 전략 문자열, 경로별 단계 수, Critic 판정, 검토 의견을 출력한다.
 
-| 모델 | 역할 | 저장소 | 실행 여부 | 비고 |
-|---|---|---|---|---|
-| AiZynthFinder | 합성 경로 | https://github.com/MolecularAI/aizynthfinder | 실행함 | policy: uspto, stock: zinc, version: 4.4.1 |
-| SynthEx | 합성 경로 | https://github.com/schwallergroup/synthex/tree/submission | 실행함 (부분) | version: submission 브랜치, LLM: Gemini, analyses 단계 미완료 |
-| ASKCOS context_recommender | 합성 조건 | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 실행하지 않음 | Rosetta 2 환경에서 AVX 명령어 부재로 TensorFlow 추론 기동 불가 |
-| Parrot | 합성 조건 | https://github.com/wangxr0526/Parrot | 실행함 | config: config_inference_use_uspto.yaml, 온도 예측하지 않음 |
-| Yield-BERT (rxn_yields) | 산출율(수율) | https://github.com/rxn4chemistry/rxn_yields | 실행함 | checkpoint: buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10 |
-| DRFP + RandomForest | 산출율(수율) | https://github.com/reymond-group/drfp | 실행함 | fingerprint: 2048 bit, radius 3, rings, regressor: sklearn RandomForestRegressor(1000) |
+반응 조건 예측 모델은 ASKCOS context_recommender와 Parrot이다. ASKCOS는 반응 SMILES를 입력받아 상위 3개 조건의 용매, 시약, 촉매, 온도와 점수를 출력한다. Parrot은 반응 SMILES 목록을 입력받아 상위 후보의 촉매, 용매, 시약, 점수를 CSV로 출력한다. 공개 USPTO 설정은 온도를 예측하지 않는다.
+
+산출율 예측 모델은 Yield-BERT와 DRFP+랜덤 포레스트다. Yield-BERT는 조건 성분을 포함한 반응 SMILES를 입력받아 표준화된 산출율 예측값을 출력하며, 학습 분할의 평균과 표준편차로 역변환한다. DRFP+랜덤 포레스트는 조건 성분을 포함한 반응 SMILES를 입력받아 DRFP 지문으로 인코딩한 뒤 랜덤 포레스트 회귀 모델로 산출율을 예측한다.
 
 ## 4. 합성 경로 예측 결과
 
-AiZynthFinder는 목표 SMILES로부터 8건의 경로를 요약 파일에 저장하였다. 탐색 통계상 최상위 점수는 0.9940398539이다. 정책 확률은 템플릿을 먼저 볼 우선순위이며 수율이 아니다. 재고는 zinc를 사용하였다.
+### 탐색 통계
 
-채택한 경로는 route_id 0이다. 이 경로는 2단계로 구성되며, 모든 반응물이 재고 전구체이거나 앞 단계 생성물인지 확인하였다. 마지막 생성물은 이매티닙이다. 단계별 반응식은 그림 2와 그림 3에 제시하였다. 전구체 구성은 그림 4에 나타내었다.
+AiZynthFinder는 이매티닙에 대해 8개 경로를 탐색했고, 최고 점수는 0.994였다. 탐색된 경로는 route_alternatives.csv에 모두 정리되어 있다.
 
-![경로 0 (route_id 0)](figures/02_route_00_hq.png)
-
-![반응 rxn000](figures/03_reaction_rxn000.png)
-
-![반응 rxn001](figures/03_reaction_rxn001.png)
-
-![합성 전구체](figures/04_building_blocks.png)
-
-표 2는 채택 경로의 단계를 정리한 것이다. 표 3은 AiZynthFinder가 제시한 전체 경로 대안 8건이다. 표 4는 탐색된 전체 반응 9건의 목록이다.
-
-| forward_step | id | reaction_class_ko | reactants | product | product_formula | atoms_lost | policy_probability | reactant_stock |
-|---|---|---|---|---|---|---|---|---|
-| 1 | rxn001 | 아미드 결합 형성 | 4-메틸벤젠-1,3-다이아민 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트 | N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | C20H26N4O | C1H4O1 | 0.6082 | 4-메틸벤젠-1,3-다이아민: ZINC; 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트: ZINC |
-| 2 | rxn000 | SNAr (염소 이탈기) | 2-클로로-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 이매티닙 | C29H31N7O | Cl1H1 | 0.0006 | 2-클로로-4-(피리딘-3-일)피리미딘: ZINC; N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드: 앞 단계 생성물 |
+표 1. 경로 대안 전체
 
 | route_id | n_steps | n_precursors | n_in_stock | score | precursors |
 |---|---|---|---|---|---|
@@ -62,79 +47,164 @@ AiZynthFinder는 목표 SMILES로부터 8건의 경로를 요약 파일에 저�
 | 6 | 2 | 3 | 3 | 0.994 | 4-(피리딘-3-일)피리미딘-2-아민 + 3-브로모-4-메틸아닐린 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트 |
 | 7 | 2 | 3 | 3 | 0.994 | 4-(피리딘-3-일)피리미딘-2-아민 + 3-브로모-4-메틸아닐린 + 4-[(4-메틸피페라진-1-일)메틸]벤조산 |
 
-| id | reaction_class_ko | reactants | product | policy_probability | routes | yieldbert_raw_percent | drfp_raw_percent | drfp_tree_std_pp | yieldbert_applicable | drfp_applicable |
-|---|---|---|---|---|---|---|---|---|---|---|
-| rxn000 | SNAr (염소 이탈기) | 2-클로로-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 이매티닙 | 0.0006 | 0 | 42.99 | 33.29 | 28.79 | False | False |
-| rxn001 | 아미드 결합 형성 | 4-메틸벤젠-1,3-다이아민 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트 | N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 0.6082 | 0 | 47.43 | 27.44 | 29.72 | False | False |
-| rxn002 | 아미드 결합 형성 | 4-메틸벤젠-1,3-다이아민 + 4-[(4-메틸피페라진-1-일)메틸]벤조산 | N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 0.0996 | 1 | 39.39 | 28.95 | 31.63 | False | False |
-| rxn003 | SNAr (설폭사이드 이탈기) | 2-(메틸설피닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 이매티닙 | 0.0004 | 2 | 55.99 | 28.21 | 29.34 | False | False |
-| rxn004 | 싸이오에터 산화 (mCPBA) | 3-클로로과벤조산 (mCPBA) + 2-(메틸설파닐)-4-(피리딘-3-일)피리미딘 | 2-(메틸설피닐)-4-(피리딘-3-일)피리미딘 | 0.887 | 2 | 35.47 | 30.77 | 29.86 | False | False |
-| rxn005 | SNAr (설폰 이탈기) | 2-(메틸설포닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 이매티닙 | 0.0002 | 4 | 53.72 | 31.74 | 29.16 | False | False |
-| rxn006 | Buchwald-Hartwig 아민화 | 4-(피리딘-3-일)피리미딘-2-아민 + N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 이매티닙 | 0.0001 | 6 | 31.63 | 31.26 | 27.56 | False | True |
-| rxn007 | 아미드 결합 형성 | 3-브로모-4-메틸아닐린 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트 | N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 0.7952 | 6 | 53.0 | 26.92 | 30.1 | False | False |
-| rxn008 | 아미드 결합 형성 | 3-브로모-4-메틸아닐린 + 4-[(4-메틸피페라진-1-일)메틸]벤조산 | N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 0.0779 | 7 | 41.52 | 31.2 | 32.2 | False | False |
+### 고유 반응 전체
 
-SynthEx는 경로 3건을 생성하였다. route_index 1은 Critic 검토에서 balance_check를 통과하고 is_satisfactory=True로 판정되었다. route_index 2와 3은 status=review_failed로 판정되었다. route_index 3의 검토 의견에는 Buchwald-Hartwig amination이 언급되었다. SynthEx의 analyses 단계는 LLM 호출 한도 초과로 완료되지 않았다. AiZynthFinder와 SynthEx는 서로 다른 경로 수를 냈다. 어느 쪽이 실험적으로 맞는지는 이 결과만으로 판단할 수 없다.
+탐색에서 나타난 고유 반응은 9건이다. 각 반응의 유형과 정책 확률은 표 2와 같다. 정책 확률은 템플릿을 먼저 볼 우선순위이며 수율이 아니다.
+
+표 2. 전체 반응
+
+| id | reaction_class_ko | policy_probability | routes |
+|---|---|---|---|
+| rxn000 | SNAr (염소 이탈기) | 0.0006 | 0 |
+| rxn001 | 아미드 결합 형성 | 0.6082 | 0 |
+| rxn002 | 아미드 결합 형성 | 0.0996 | 1 |
+| rxn003 | SNAr (설폭사이드 이탈기) | 0.0004 | 2 |
+| rxn004 | 싸이오에터 산화 (mCPBA) | 0.887 | 2 |
+| rxn005 | SNAr (설폰 이탈기) | 0.0002 | 4 |
+| rxn006 | Buchwald-Hartwig 아민화 | 0.0001 | 6 |
+| rxn007 | 아미드 결합 형성 | 0.7952 | 6 |
+| rxn008 | 아미드 결합 형성 | 0.0779 | 7 |
+
+### 같은 결합에 대한 서로 다른 활성화 전략
+
+이매티닙을 만드는 결합 형성에는 네 가지 전략이 제시되었다. bond_strategies.csv에 계산되어 있는 묶음을 그대로 소개한다.
+
+이매티닙을 직접 만드는 결합 형성에는 네 가지 반응이 제시되었다. rxn000은 2-클로로-4-(피리딘-3-일)피리미딘과 N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드의 SNAr 반응으로 염소 이탈기를 사용한다. rxn003은 2-(메틸설피닐)-4-(피리딘-3-일)피리미딘과 같은 아닐린 유도체의 SNAr 반응으로 설폭사이드 이탈기를 사용한다. rxn005는 2-(메틸설포닐)-4-(피리딘-3-일)피리미딘과 같은 아닐린 유도체의 SNAr 반응으로 설폰 이탈기를 사용한다. rxn006은 4-(피리딘-3-일)피리미딘-2-아민과 N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드의 Buchwald-Hartwig 아민화 반응이다. 네 반응은 모두 같은 생성물(이매티닙)을 만들지만, 이탈기 종류와 결합 형성 방식이 다르다.
+
+중간체 N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드를 만드는 아미드 결합 형성에는 두 가지 반응이 제시되었다. rxn001은 4-메틸벤젠-1,3-다이아민과 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트의 반응이다. rxn002는 4-메틸벤젠-1,3-다이아민과 4-[(4-메틸피페라진-1-일)메틸]벤조산의 반응이다. 두 반응은 같은 생성물을 만들지만, 카르복실산 유도체의 형태(에스터 대 산)가 다르다.
+
+중간체 N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드를 만드는 아미드 결합 형성에도 두 가지 반응이 제시되었다. rxn007은 3-브로모-4-메틸아닐린과 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트의 반응이다. rxn008은 3-브로모-4-메틸아닐린과 4-[(4-메틸피페라진-1-일)메틸]벤조산의 반응이다. 두 반응은 같은 생성물을 만들지만, 카르복실산 유도체의 형태가 다르다.
+
+### 개별 반응식
+
+각 반응의 반응식은 그림 2~4에 제시했다.
+
+![1단계 반응식 rxn001](figures/03_reaction_rxn001.png)
+![2단계 반응식 rxn000](figures/03_reaction_rxn000.png)
+![반응식 rxn002](figures/03_reaction_rxn002.png)
+![반응식 rxn003](figures/03_reaction_rxn003.png)
+![반응식 rxn004](figures/03_reaction_rxn004.png)
+![반응식 rxn005](figures/03_reaction_rxn005.png)
+![반응식 rxn006](figures/03_reaction_rxn006.png)
+![반응식 rxn007](figures/03_reaction_rxn007.png)
+![반응식 rxn008](figures/03_reaction_rxn008.png)
+
+그림 2. 채택 경로 0의 단계별 반응식
+
+그림 3. 전체 반응의 반응식 (rxn000~rxn008)
+
+### SynthEx 전략과 경로, 두 모델의 접근 차이
+
+SynthEx는 경로 3건을 생성했고, analyses 단계는 LLM 호출 한도 초과로 미완료되었다. 생성된 경로와 Critic 판정은 표 3과 같다.
+
+표 3. SynthEx 경로
+
+| route_index | n_steps | verdict | critic_notes |
+|---|---|---|---|
+| 1 | 1 | ok | Amide coupling of 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride with 4-methyl-N1-(4-(pyridin-3-yl)pyrimidin-2-yl)benzene-1,3-diamine |
+| 2 | 3 | review_failed | Cross-coupling of N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide with 2-chloro-4-(pyridin-3-yl)pyrimidine / Amide coupling of 4-methylbenzene-1,3-diamine with 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride / Suzuki-Miyaura cross-coupling of 2,4-dichloropyrimidine with pyridin-3-ylboronic acid |
+| 3 | 1 | review_failed | Buchwald-Hartwig amination between 2-chloro-4-(pyridin-3-yl)pyrimidine and N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide to forge the central C-N bond |
+
+AiZynthFinder는 8개 경로를 탐색했고, SynthEx는 3개 경로를 생성했다. 두 모델이 제시한 경로 수와 구성 반응이 다르다. AiZynthFinder의 경로 0은 2단계 SNAr 경로이고, SynthEx의 경로 1은 1단계 아미드 결합 형성 경로로 제시되었다. 어느 쪽이 실험적으로 맞는지는 이 결과만으로 판단할 수 없다.
 
 ## 5. 합성 조건 예측 결과
 
-Parrot은 채택 경로의 각 단계에 대해 상위 3개 조건 후보를 제시하였다. Parrot의 공개 USPTO 설정은 온도를 예측하지 않는다. 점수는 빔 서치 순위 점수이며 수율이 아니다. 표 5는 채택 경로 단계(rxn001, rxn000)의 조건 후보이다.
+각 반응마다 ASKCOS context_recommender와 Parrot의 상위 3개 조건을 비교했다. 두 모델의 조건 비교는 표 4에 정리했다. ASKCOS의 온도는 섭씨다.
 
-| forward_step | id | model | rank | components | score | review_flags |
-|---|---|---|---|---|---|---|
-| 1 | rxn001 | Parrot | 1 | 용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | -0.868 | |
-| 1 | rxn001 | Parrot | 2 | 용매1: 메탄올 | -3.003 | |
-| 1 | rxn001 | Parrot | 3 | 용매1: 메탄올, 시약1: 소듐메톡사이드 | -3.382 | |
-| 2 | rxn000 | Parrot | 1 | 용매1: DMF, 시약1: DIPEA | -2.691 | |
-| 2 | rxn000 | Parrot | 2 | 용매1: 1,4-다이옥산, 시약1: p-TsOH, 시약2: 물 | -3.071 | |
-| 2 | rxn000 | Parrot | 3 | 용매1: THF, 시약1: 수소화나트륨(NaH) | -3.628 | |
+표 4. 조건 예측 모델 비교
 
-표 6은 전체 반응 9건에 대한 Parrot 조건 후보 상위 3개이다. `rxn004`의 3순위 후보는 review_flags에 표시된 대로 3-클로로과벤조산(mCPBA)과 수산화나트륨이 함께 제시되어 산화제로 쓰이지 못하는 조합이다.
+| id | reaction_class_ko | rank | parrot_components | parrot_score | askcos_solvent | askcos_reagent | askcos_catalyst | askcos_temperature_c | askcos_score |
+|---|---|---|---|---|---|---|---|---|---|
+| rxn000 | SNAr (염소 이탈기) | 1 | 용매1: DMF, 시약1: DIPEA | -2.691 | 1,4-다이옥산 | | | 119.2 | 0.1009 |
+| rxn000 | SNAr (염소 이탈기) | 2 | 용매1: 1,4-다이옥산, 시약1: p-TsOH, 시약2: 물 | -3.071 | | | | 149.0 | 0.0793 |
+| rxn000 | SNAr (염소 이탈기) | 3 | 용매1: THF, 시약1: 수소화나트륨(NaH) | -3.628 | 피리딘 | | | 126.7 | 0.0571 |
+| rxn001 | 아미드 결합 형성 | 1 | 용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | -0.868 | 메탄올 | 소듐메톡사이드 | | 50.8 | 0.1039 |
+| rxn001 | 아미드 결합 형성 | 2 | 용매1: 메탄올 | -3.003 | | | | 135.1 | 0.0665 |
+| rxn001 | 아미드 결합 형성 | 3 | 용매1: 메탄올, 시약1: 소듐메톡사이드 | -3.382 | 메탄올 | | | 65.0 | 0.0515 |
+| rxn002 | 아미드 결합 형성 | 1 | 용매1: DMF, 시약1: DIPEA, 시약2: HATU | -2.576 | DMF | HBTU + DIPEA | | 27.9 | 0.1427 |
+| rxn002 | 아미드 결합 형성 | 2 | 용매1: DMF, 시약1: CDI | -2.799 | DMF | DIPEA | HATU | 25.8 | 0.137 |
+| rxn002 | 아미드 결합 형성 | 3 | 용매1: DMF, 시약1: 트라이에틸아민, 시약2: HATU | -3.533 | DMF | DIPEA + HATU (N-결합 이성질체) + 헥사플루오로인산 이온 | | 26.6 | 0.1029 |
+| rxn003 | SNAr (설폭사이드 이탈기) | 1 | 용매1: 아이소프로판올, 시약1: p-TsOH, 시약2: 물 | -2.098 | | | | 151.1 | 0.2392 |
+| rxn003 | SNAr (설폭사이드 이탈기) | 2 | 용매1: 아이소프로판올, 시약1: TFA | -2.329 | 톨루엔 | | | 124.9 | 0.1001 |
+| rxn003 | SNAr (설폭사이드 이탈기) | 3 | 용매1: 아이소프로판올 | -2.514 | 톨루엔 | p-TsOH | | 113.4 | 0.0384 |
+| rxn004 | 싸이오에터 산화 (mCPBA) | 1 | 용매1: 다이클로로메탄 | -1.202 | 다이클로로메탄 | | | 17.9 | 0.809 |
+| rxn004 | 싸이오에터 산화 (mCPBA) | 2 | 용매1: 클로로포름 | -2.036 | 클로로포름 | | | 24.1 | 0.0441 |
+| rxn004 | 싸이오에터 산화 (mCPBA) | 3 | 용매1: 다이클로로메탄, 시약1: 수산화나트륨 | -2.477 | 에틸 아세테이트 + 다이클로로메탄 | | | 19.6 | 0.0149 |
+| rxn005 | SNAr (설폰 이탈기) | 1 | 용매1: 아이소프로판올 | -2.103 | DMF | 탄산칼륨 | | 107.6 | 0.1192 |
+| rxn005 | SNAr (설폰 이탈기) | 2 | 용매1: 아이소프로판올, 시약1: p-TsOH, 시약2: 물 | -2.212 | DMF | 수소화나트륨 (NaH) | | 72.8 | 0.0842 |
+| rxn005 | SNAr (설폰 이탈기) | 3 | 용매1: 아이소프로판올, 시약1: TFA | -2.862 | DMF | | | 110.3 | 0.0658 |
+| rxn006 | Buchwald-Hartwig 아민화 | 1 | 용매1: 1,4-다이옥산, 시약1: Xantphos, 시약2: 탄산세슘 | -2.056 | 톨루엔 | 소듐 tert-뷰톡사이드 (NaOtBu) + Xantphos | 팔라듐-다이벤질리덴아세톤 [Pd(dba)] | 104.4 | 0.0532 |
+| rxn006 | Buchwald-Hartwig 아민화 | 2 | 용매1: 1,4-다이옥산, 시약1: 탄산세슘 | -2.498 | | | | 159.8 | 0.0199 |
+| rxn006 | Buchwald-Hartwig 아민화 | 3 | 용매1: 1,4-다이옥산, 시약1: 아세트산칼륨 | -2.499 | 1,4-다이옥산 | 탄산세슘 + Xantphos | 팔라듐-다이벤질리덴아세톤 [Pd(dba)] | 106.2 | 0.0164 |
+| rxn007 | 아미드 결합 형성 | 1 | 용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | -0.771 | 톨루엔 | 트라이메틸알루미늄(AlMe3) | | 66.1 | 0.3949 |
+| rxn007 | 아미드 결합 형성 | 2 | 용매1: 메탄올, 용매2: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | -2.289 | 톨루엔 | 포타슘 tert-뷰톡사이드 (KOtBu) | | 83.2 | 0.1901 |
+| rxn007 | 아미드 결합 형성 | 3 | 용매1: THF, 시약1: 아이소프로필마그네슘클로라이드 | -3.211 | 톨루엔 | 소듐 tert-뷰톡사이드 (NaOtBu) | | 79.6 | 0.0649 |
+| rxn008 | 아미드 결합 형성 | 1 | 용매1: 염화티오닐(SOCl2), 시약1: 트라이에틸아민 | -2.294 | DMF | EDC 염산염 + 1-하이드록시벤조트라이아졸 (HOBt) | | 22.6 | 0.2766 |
+| rxn008 | 아미드 결합 형성 | 2 | 용매1: DMF, 시약1: 트라이에틸아민, 시약2: HATU | -2.656 | DMF | PyBOP + DIPEA | | 25.5 | 0.071 |
+| rxn008 | 아미드 결합 형성 | 3 | 용매1: DMF, 시약1: DIPEA, 시약2: HATU | -2.963 | DMF | HBTU + DIPEA | | 26.3 | 0.0625 |
 
-| id | reaction_class_ko | rank | components | score | review_flags |
-|---|---|---|---|---|---|
-| rxn000 | SNAr (염소 이탈기) | 1 | 용매1: DMF, 시약1: DIPEA | -2.691 | |
-| rxn000 | SNAr (염소 이탈기) | 2 | 용매1: 1,4-다이옥산, 시약1: p-TsOH, 시약2: 물 | -3.071 | |
-| rxn000 | SNAr (염소 이탈기) | 3 | 용매1: THF, 시약1: 수소화나트륨(NaH) | -3.628 | |
-| rxn001 | 아미드 결합 형성 | 1 | 용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | -0.868 | |
-| rxn001 | 아미드 결합 형성 | 2 | 용매1: 메탄올 | -3.003 | |
-| rxn001 | 아미드 결합 형성 | 3 | 용매1: 메탄올, 시약1: 소듐메톡사이드 | -3.382 | |
-| rxn002 | 아미드 결합 형성 | 1 | 용매1: DMF, 시약1: DIPEA, 시약2: HATU | -2.576 | |
-| rxn002 | 아미드 결합 형성 | 2 | 용매1: DMF, 시약1: CDI | -2.799 | |
-| rxn002 | 아미드 결합 형성 | 3 | 용매1: DMF, 시약1: 트라이에틸아민, 시약2: HATU | -3.533 | |
-| rxn003 | SNAr (설폭사이드 이탈기) | 1 | 용매1: 아이소프로판올, 시약1: p-TsOH, 시약2: 물 | -2.098 | |
-| rxn003 | SNAr (설폭사이드 이탈기) | 2 | 용매1: 아이소프로판올, 시약1: TFA | -2.329 | |
-| rxn003 | SNAr (설폭사이드 이탈기) | 3 | 용매1: 아이소프로판올 | -2.514 | |
-| rxn004 | 싸이오에터 산화 (mCPBA) | 1 | 용매1: 다이클로로메탄 | -1.202 | |
-| rxn004 | 싸이오에터 산화 (mCPBA) | 2 | 용매1: 클로로포름 | -2.036 | |
-| rxn004 | 싸이오에터 산화 (mCPBA) | 3 | 용매1: 다이클로로메탄, 시약1: 수산화나트륨 | -2.477 | 3-클로로과벤조산 (mCPBA) + 수산화나트륨: 과산이 염기와 반응해 산화제로 쓰이지 못한다 |
-| rxn005 | SNAr (설폰 이탈기) | 1 | 용매1: 아이소프로판올 | -2.103 | |
-| rxn005 | SNAr (설폰 이탈기) | 2 | 용매1: 아이소프로판올, 시약1: p-TsOH, 시약2: 물 | -2.212 | |
-| rxn005 | SNAr (설폰 이탈기) | 3 | 용매1: 아이소프로판올, 시약1: TFA | -2.862 | |
-| rxn006 | Buchwald-Hartwig 아민화 | 1 | 용매1: 1,4-다이옥산, 시약1: Xantphos, 시약2: 탄산세슘 | -2.056 | |
-| rxn006 | Buchwald-Hartwig 아민화 | 2 | 용매1: 1,4-다이옥산, 시약1: 탄산세슘 | -2.498 | |
-| rxn006 | Buchwald-Hartwig 아민화 | 3 | 용매1: 1,4-다이옥산, 시약1: 아세트산칼륨 | -2.499 | |
-| rxn007 | 아미드 결합 형성 | 1 | 용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | -0.771 | |
-| rxn007 | 아미드 결합 형성 | 2 | 용매1: 메탄올, 용매2: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | -2.289 | |
-| rxn007 | 아미드 결합 형성 | 3 | 용매1: THF, 시약1: 아이소프로필마그네슘클로라이드 | -3.211 | |
-| rxn008 | 아미드 결합 형성 | 1 | 용매1: 염화티오닐(SOCl2), 시약1: 트라이에틸아민 | -2.294 | |
-| rxn008 | 아미드 결합 형성 | 2 | 용매1: DMF, 시약1: 트라이에틸아민, 시약2: HATU | -2.656 | |
-| rxn008 | 아미드 결합 형성 | 3 | 용매1: DMF, 시약1: DIPEA, 시약2: HATU | -2.963 | |
+### 두 모델이 같은 순위에서 같은 성분을 낸 경우
+
+condition_agreements.csv에 계산되어 있는 합의 사례를 그대로 소개한다. 두 모델이 같은 순위에서 같은 성분을 낸 경우는 6개 반응에서 13건이었다.
+
+rxn001의 3순위에서 두 모델 모두 메탄올을 제시했다. rxn002의 1순위에서 두 모델 모두 DIPEA와 DMF를, 2순위와 3순위에서 DMF를 제시했다. rxn004의 1순위에서 두 모델 모두 다이클로로메탄을, 2순위에서 클로로포름을, 3순위에서 다이클로로메탄을 제시했다. rxn006의 1순위에서 두 모델 모두 Xantphos를, 3순위에서 1,4-다이옥산을 제시했다. rxn007의 1순위에서 두 모델 모두 톨루엔과 트라이메틸알루미늄(AlMe3)을, 2순위에서 톨루엔을 제시했다. rxn008의 2순위에서 두 모델 모두 DMF를, 3순위에서 DIPEA와 DMF를 제시했다.
+
+### 화학적 검토
+
+rxn004의 3순위 Parrot 후보는 3-클로로과벤조산 (mCPBA)과 수산화나트륨을 함께 제시한다. 과산이 염기와 반응하면 산화제로 쓰이지 못하므로, 이 조합은 조건으로 적합하지 않다. 이 검토 플래그는 표 4의 rxn004 3순위 행에 표시했다.
+
+ASKCOS API의 응답에서 역할 이름표(REAGENT, SOLVENT)는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 이 프로젝트의 9개 반응 전부에서 용매로 알려진 화합물(DMF, 다이클로로메탄, 톨루엔)이 REAGENT 칸에, 시약으로 알려진 화합물(HATU, DIPEA, 트라이메틸알루미늄)이 SOLVENT 칸에 나왔다. 보고서와 표 4는 화합물 정체를 기준으로 다시 분류한 값을 사용했다. CATALYST 이름표는 그대로 사용했다.
+
+Parrot의 공개 USPTO 설정은 온도를 예측하지 않는다. Parrot 후보의 온도 칸은 비어 있다.
 
 ## 6. 산출율 예측 결과
 
-Yield-BERT와 DRFP + 랜덤 포레스트 두 모델로 산출율을 예측하였다. 채택 경로 단계(rxn001, rxn000)는 두 모델 모두 적용 불가로 판정되었다. 표 7은 채택 경로 단계의 산출율 예측 결과이다. 보고된 산출율은 없다.
+### 두 모델의 원시 출력
+
+9건 전체 반응의 Yield-BERT와 DRFP 원시 출력은 표 5와 같다. Yield-BERT는 9건 전부에 대해 값을 출력했지만, 적용 판정이 모두 거짓이므로 보고 수율로 쓰지 않는다. DRFP는 rxn006 한 건에 대해 적용 가능으로 판정되었고, 나머지 8건은 적용 불가다.
+
+표 5. 전체 반응 원시 출력
+
+| id | reaction_class_ko | yieldbert_raw_percent | drfp_raw_percent | drfp_tree_std_pp | yieldbert_applicable | drfp_applicable |
+|---|---|---|---|---|---|---|
+| rxn000 | SNAr (염소 이탈기) | 42.99 | 33.29 | 28.79 | False | False |
+| rxn001 | 아미드 결합 형성 | 47.43 | 27.44 | 29.72 | False | False |
+| rxn002 | 아미드 결합 형성 | 39.39 | 28.95 | 31.63 | False | False |
+| rxn003 | SNAr (설폭사이드 이탈기) | 55.99 | 28.21 | 29.34 | False | False |
+| rxn004 | 싸이오에터 산화 (mCPBA) | 35.47 | 30.77 | 29.86 | False | False |
+| rxn005 | SNAr (설폰 이탈기) | 53.72 | 31.74 | 29.16 | False | False |
+| rxn006 | Buchwald-Hartwig 아민화 | 31.63 | 31.26 | 27.56 | False | True |
+| rxn007 | 아미드 결합 형성 | 53.0 | 26.92 | 30.1 | False | False |
+| rxn008 | 아미드 결합 형성 | 41.52 | 31.2 | 32.2 | False | False |
+
+### 적용 판정과 이유
+
+적용 판정은 모델별로 따로 수행했다. 각 모델에 대해 반응 유형이 학습 범위 안인지, 입력 구성이 학습 입력과 같은지, 학습 입력에 있는 성분이 빠지지 않았는지 세 조건을 확인했다.
+
+Yield-BERT는 9건 전부에 적용 불가로 판정되었다. 이유는 두 가지다. 첫째, 이매티닙 경로의 반응 유형(아미드 결합 형성, SNAr, 싸이오에터 산화)은 Yield-BERT의 학습 반응군인 Buchwald-Hartwig C-N 커플링 밖이다. 둘째, Pd 공급원이 조건 예측에 포함되지 않았다. Yield-BERT는 Pd 공급원을 입력 구성으로 요구한다.
+
+DRFP는 rxn006 한 건에 적용할 수 있었고, 나머지 8건은 반응 유형이 학습 범위 밖이어서 적용하지 못했다. rxn006은 Buchwald-Hartwig 아민화로, DRFP의 학습 반응군인 아릴 할라이드 + 아민 C-N 커플링에 해당한다. rxn006은 채택 경로 밖의 반응이므로 채택 경로의 보고 수율에는 들어가지 않는다.
+
+적용 가능 판정 결과는 summary.json의 derived.applicability에 정리되어 있다. Yield-BERT는 count 0, ids [], total 9다. DRFP는 count 1, ids [rxn006], total 9다.
+
+### 보고 수율
+
+채택 경로(경로 0)의 두 단계(rxn001, rxn000)는 모두 산출율 모델의 학습 범위 밖이므로, 보고 수율은 예측하지 못했다. 표 6에 채택 경로의 산출율 관련 값을 정리했다.
+
+표 6. 채택 경로 산출율
 
 | forward_step | id | yieldbert_raw_percent | drfp_raw_percent | drfp_tree_std_pp | yieldbert_applicable | drfp_applicable | reported_yield_percent | yieldbert_reason | drfp_reason |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | rxn001 | 47.43 | 27.44 | 29.72 | False | False | | 적용 불가: 학습 반응군(Buchwald-Hartwig C-N 커플링) 밖 / Pd 공급원이 조건 예측에 없음 | 적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖 |
 | 2 | rxn000 | 42.99 | 33.29 | 28.79 | False | False | | 적용 불가: 학습 반응군(Buchwald-Hartwig C-N 커플링) 밖 / Pd 공급원이 조건 예측에 없음 | 적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖 |
 
-전체 반응 9건의 원시 출력은 표 4에 제시하였다. Yield-BERT 원시 값은 31.63%에서 55.99% 사이에 분포한다. DRFP 원시 값은 26.92%에서 33.29% 사이에 분포한다. DRFP의 나무 간 예측 표준편차는 27.56%p에서 32.2%p 범위로 예측값에 맞먹는다.
+### 대조군 검증
 
-전체 9건 중 rxn006(Buchwald-Hartwig 아민화)은 DRFP 적용이 가능했다. rxn006의 DRFP 원시 값은 31.26%이며 나무 간 표준편차는 27.56%p이다. rxn006은 Buchwald-Hartwig 아민화로 Yield-BERT의 학습 범위 안에 있지만, Pd 공급원이 조건 예측에 없어 Yield-BERT 적용은 하지 못했다. 유형은 학습 범위 안이지만 Pd 공급원이 빠져 적용하지 못한 사례이다.
+Yield-BERT의 대조군 검증 결과는 표 7과 같다. 학습 외 반응 300건에서 MAE는 4.14 %p, R²는 0.9497이었다. 평균 예측 기준 MAE는 24.75 %p였다. 순위가 뒤바뀐 쌍은 없었다.
 
-Yield-BERT의 학습 외 반응 300건에 대한 대조군 검증 결과는 표 8과 같다. MAE는 4.14%p, R²는 0.9497이다. 평균 예측 기준 MAE는 24.75%p이다. 순위가 뒤바뀐 쌍은 없다. 대조군에서 오차가 작았다는 사실은 모델이 제대로 불러졌다는 증거이며, 학습 범위 밖 반응에도 맞는다는 뜻은 아니다.
+DRFP+랜덤 포레스트의 검증 결과는 표 7과 같다. 학습·검증 반응 577건, 시험 반응 225건이었다. MAE는 20.82 %p, R²는 0.2348이었다. 평균 예측 기준 MAE는 25.59 %p였다.
+
+표 7. 모델 검증
 
 | model | check | value |
 |---|---|---|
@@ -161,56 +231,80 @@ Yield-BERT의 학습 외 반응 300건에 대한 대조군 검증 결과는 표 
 | DRFP + 랜덤 포레스트 | R² | 0.2348 |
 | DRFP + 랜덤 포레스트 | 평균 예측 기준 MAE(%p) | 25.59 |
 
+대조군에서 오차가 작았다는 사실은 모델이 제대로 불러졌다는 증거일 뿐, 학습 범위 밖 반응에도 맞는다는 뜻이 아니다. 이매티닙 경로의 반응 유형은 Yield-BERT와 DRFP의 학습 범위 밖이므로, 대조군 성능이 좋아도 이 경로의 산출율을 예측할 수 없다.
+
 ## 7. 종합 및 고찰
 
-채택 경로(route_id 0)는 2단계로 구성된다. 1단계는 아미드 결합 형성(rxn001), 2단계는 SNAr 염소 이탈기 반응(rxn000)이다. 각 단계의 조건과 산출율 예측 결과를 표 9에 모았다. 산출율은 두 모델 모두 적용 불가로 예측하지 못했다. 채택 기준은 모든 반응물이 재고 전구체이거나 앞 단계 생성물인지, 마지막 생성물이 목표물인지 확인한 결과이다.
+### 채택 경로
 
-| 단계 | id | 반응 유형 | 조건 후보 (Parrot 1순위) | 산출율 (보고) |
-|---|---|---|---|---|
-| 1 | rxn001 | 아미드 결합 형성 | 용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3) | 예측하지 못함 |
-| 2 | rxn000 | SNAr (염소 이탈기) | 용매1: DMF, 시약1: DIPEA | 예측하지 못함 |
+경로 0을 채택했다. 경로 0은 2단계로 구성된다. 1단계는 4-메틸벤젠-1,3-다이아민과 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트의 아미드 결합 형성(rxn001)으로, 중간체 N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드를 만든다. 2단계는 2-클로로-4-(피리딘-3-일)피리미딘과 중간체의 SNAr 반응(rxn000)으로, 이매티닙을 만든다. 두 단계 모두 전구체가 재고(ZINC)이거나 앞 단계 생성물이다.
 
-이 프로젝트에서 사용한 모델 여섯 개의 정보는 표 10과 같다.
+표 8. 채택 경로 단계
 
-| 모델 | 역할 | 저장소 | 버전/설정 | 실행 여부 |
-|---|---|---|---|---|
-| AiZynthFinder | 합성 경로 | https://github.com/MolecularAI/aizynthfinder | 4.4.1, policy: uspto, stock: zinc | 실행함 |
-| SynthEx | 합성 경로 | https://github.com/schwallergroup/synthex/tree/submission | submission 브랜치, LLM: Gemini | 실행함 (부분) |
-| ASKCOS context_recommender | 합성 조건 | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 1.0-cpu 이미지 | 실행하지 않음 |
-| Parrot | 합성 조건 | https://github.com/wangxr0526/Parrot | config_inference_use_uspto.yaml | 실행함 |
-| Yield-BERT (rxn_yields) | 산출율(수율) | https://github.com/rxn4chemistry/rxn_yields | buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10 | 실행함 |
-| DRFP + RandomForest | 산출율(수율) | https://github.com/reymond-group/drfp | 2048 bit, radius 3, rings, sklearn RandomForestRegressor(1000) | 실행함 |
+| forward_step | id | reaction_class_ko | reactants | product | product_formula | atoms_lost | policy_probability | reactant_stock |
+|---|---|---|---|---|---|---|---|---|
+| 1 | rxn001 | 아미드 결합 형성 | 4-메틸벤젠-1,3-다이아민 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트 | N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | C20H26N4O | C1H4O1 | 0.6082 | 4-메틸벤젠-1,3-다이아민: ZINC; 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트: ZINC |
+| 2 | rxn000 | SNAr (염소 이탈기) | 2-클로로-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드 | 이매티닙 | C29H31N7O | Cl1H1 | 0.0006 | 2-클로로-4-(피리딘-3-일)피리미딘: ZINC; N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드: 앞 단계 생성물 |
+
+### 채택 기준
+
+채택 기준은 모든 반응물이 재고 전구체이거나 앞 단계 생성물인지, 마지막 생성물이 목표물인지 확인하는 것이다. 경로 0은 이 검증을 통과했다. 경로 0의 두 단계 전구체는 모두 재고(ZINC)이거나 1단계 생성물이다. 마지막 생성물은 이매티닙으로 목표물과 같다.
+
+### 단계별 조건과 산출율
+
+1단계(rxn001)의 조건 예측에서 ASKCOS는 메탄올과 소듐메톡사이드, 50.8°C를 1순위로 제시했다. Parrot은 톨루엔과 트라이메틸알루미늄(AlMe3)을 1순위로 제시했다. 두 모델은 서로 다른 조건을 제시했다.
+
+2단계(rxn000)의 조건 예측에서 ASKCOS는 1,4-다이옥산, 119.2°C를 1순위로 제시했다. Parrot은 DMF와 DIPEA를 1순위로 제시했다. 두 모델은 서로 다른 조건을 제시했다.
+
+두 단계 모두 산출율 모델의 학습 범위 밖이므로 보고 수율은 예측하지 못했다.
 
 ## 8. AI 모델의 성능 및 한계점
 
 ### 재현성
 
-AiZynthFinder의 경로 집합과 적용 판정은 같은 입력에서 같았다. SynthEx는 LLM 호출 한도에 따라 analyses 단계 완료 여부가 달라질 수 있다. Yield-BERT는 초기 실행에서 일반 BERT 토크나이저를 사용해 결과가 달라졌으나, SmilesClassificationModel로 교정 후 재현 가능한 값을 얻었다.
+AiZynthFinder의 경로 집합과 적용 판정은 같은 입력에서 같았다. ASKCOS와 Parrot의 조건 후보도 같은 입력에서 같은 출력을 냈다. SynthEx는 LLM 호출 한도 초과로 analyses 단계가 미완료되어, 같은 입력으로 다시 실행하더라도 analyses 단계의 결과가 달라질 수 있다.
 
 ### 재고 의존성
 
-재고로 zinc를 사용하였다. 재고에 있다는 기록은 실시간 구매 가능을 뜻하지 않는다. 경로 0은 전구체 3종이 모두 재고에 있어 채택되었다. 재고 목록이 탐색 결과를 제한하여, 재고에 없는 전구체를 거치는 경로는 탐색되지 않았다.
+AiZynthFinder는 재고로 zinc를 사용했다. 탐색된 8개 경로 모두 전구체가 재고에 있었다. 재고에 있다는 기록은 실시간 구매 가능을 뜻하지 않는다. 재고 목록이 달랐다면 탐색 결과가 달라졌을 수 있다.
 
 ### 적용 범위 이탈
 
-전체 반응 9건의 Yield-BERT 원시 출력은 31.63%에서 55.99% 구간에 몰렸다. DRFP 원시 출력은 26.92%에서 33.29% 구간에 몰렸다. 대조군에서 Yield-BERT는 MAE 4.14%p로 실측을 따라갔으나, 이매티닙 경로 반응은 학습 범위 밖이어서 예측이 평균 부근에 머물렀다. DRFP는 시험 반응 225건에서 MAE 20.82%p, R² 0.2348로 성능이 낮았다. 이는 AstraZeneca 실험노트 자료가 고속 실험 자료보다 반응 공간이 넓기 때문으로 보인다.
+9건의 원시 출력은 좁은 구간에 몰려 있다. Yield-BERT의 9건 예측값은 31.63에서 55.99 사이였다. DRFP의 9건 예측값은 26.92에서 33.29 사이였다. 두 모델 모두 이매티닙 경로의 반응 유형이 학습 범위 밖이어서, 예측값이 실제 수율을 반영한다고 볼 수 없다. 대조군에서는 Yield-BERT가 MAE 4.14 %p로 실측을 따라갔고, DRFP는 MAE 20.82 %p로 평균 예측 기준(25.59 %p)보다 약간 나았다.
 
 ### 모델 간 불일치
 
-AiZynthFinder는 8건의 경로를 요약 파일에 저장하였다. SynthEx는 3건의 경로를 생성하였다. 두 모델이 제시한 경로 수와 구성이 다르다. AiZynthFinder의 route_id 0은 SynthEx의 route_index 1과 결합 형성 순서가 다르다. 어느 쪽이 맞다고 쓰지 않고 차이를 그대로 둔다.
+AiZynthFinder와 SynthEx는 서로 다른 경로 수를 냈다. AiZynthFinder는 8개 경로를, SynthEx는 3개 경로를 생성했다. AiZynthFinder의 경로 0은 2단계 SNAr 경로이고, SynthEx의 경로 1은 1단계 아미드 결합 형성 경로로 제시되었다. 두 모델의 접근 방식이 달라 결과가 다르다. 어느 쪽이 실험적으로 맞는지는 이 결과만으로 판단할 수 없다.
 
 ### 조건 예측의 한계
 
-Parrot은 온도를 예측하지 않는다. ASKCOS를 실행하지 못해 반응 온도를 내는 모델이 없다. Parrot의 Buchwald-Hartwig 후보에는 Pd 공급원이 빠져 있을 수 있다. `rxn004`의 3순위 후보처럼 성분끼리 반응하는 조합이 제시될 수 있다.
+ASKCOS API의 응답에서 역할 이름표(REAGENT, SOLVENT)는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 이 프로젝트의 9개 반응 전부에서 용매로 알려진 화합물이 REAGENT 칸에, 시약으로 알려진 화합물이 SOLVENT 칸에 나왔다. 보고서는 화합물 정체를 기준으로 다시 분류한 값을 사용했다.
 
-### 미수행 모델
+Parrot의 공개 USPTO 설정은 온도를 예측하지 않는다. Parrot 후보의 온도 칸은 비어 있다. ASKCOS는 온도를 섭씨로 예측했다.
 
-ASKCOS context_recommender는 이미지 빌드와 모델 내려받기까지 완료했으나, Rosetta 2 에뮬레이션에서 AVX 명령어를 쓸 수 없어 TensorFlow 추론이 기동하지 않았다. SynthEx는 전략 생성, 경로 3건 구성, Critic 검토까지 완료했으나 analyses 단계는 LLM 제공자의 하루 호출 한도 초과로 중단되었다.
+rxn006의 Parrot 1순위 후보는 Xantphos와 탄산세슘을 제시하지만, Buchwald-Hartwig 반응에 필요한 팔라듐 공급원을 빠뜨렸다. 필수 촉매가 누락된 후보다.
+
+rxn004의 Parrot 3순위 후보는 3-클로로과벤조산 (mCPBA)과 수산화나트륨을 함께 제시한다. 과산이 염기와 반응하면 산화제로 쓰이지 못하므로, 이 조합은 조건으로 적합하지 않다.
+
+### 실행 환경의 제약
+
+ASKCOS context_recommender는 TensorFlow 2.7.4가 AVX 명령어를 요구한다. Apple Silicon에서는 Rosetta 2와 OrbStack의 에뮬레이션이 AVX를 제공하지 않아 추론이 기동하지 않았다. x86_64 리눅스(GitHub Codespaces)에서 실행했고, AVX가 제공되는 것을 확인한 뒤 진행했다. 기본 Dockerfile은 코드만 포함하므로, scripts/download_trained_models.sh로 학습된 가중치를 내려받아야 모델이 동작했다.
+
+SynthEx는 Gemini LLM을 호출해 analyses 단계를 수행하려 했으나, 하루 호출 한도 초과로 중단되었다. 생성된 경로 3건과 Critic 검토는 보존되었다.
 
 ### 점수의 해석
 
-AiZynthFinder의 정책 확률은 템플릿을 먼저 볼 우선순위이며 수율이 아니다. Parrot의 점수는 빔 서치 순위 점수이며 수율도 확률도 아니다. Yield-BERT와 DRFP의 출력 값은 표준화된 예측값이며, 학습 분할의 평균·표준편차로 역변환한 값이다. 세 모델의 점수는 정의가 서로 달라 같은 축에 두고 비교할 수 없다.
+AiZynthFinder의 policy_probability는 템플릿을 먼저 볼 우선순위이며 수율이 아니다. ASKCOS의 score는 후보 순위 점수이며 수율도 확률도 아니다. Parrot의 score는 빔 서치 순위 점수이며 수율이 아니다. Yield-BERT와 DRFP의 예측값은 표준화된 산출율 예측값이며, 학습 분할의 평균과 표준편차로 역변환한 값이다. 각 점수는 정의가 서로 달라 같은 축에 두고 비교할 수 없다.
 
 ## 9. 참고
 
-모델 저장소와 버전은 표 10에 제시하였다. Yield-BERT 초기 실행에서 폐기된 출력은 보고서에 쓰지 않았다. 환경 정보는 Python 3.11.18, macOS-15.7.4-arm64, RDKit 2026.09.2이다.
+표 9. 모델 저장소와 버전
+
+| 모델 | 저장소 | 버전 |
+|---|---|---|
+| AiZynthFinder | https://github.com/MolecularAI/aizynthfinder | 4.4.1 |
+| SynthEx | https://github.com/schwallergroup/synthex/tree/submission | submission 브랜치 |
+| ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 1.0-cpu 이미지 |
+| Parrot | https://github.com/wangxr0526/Parrot | config_inference_use_uspto.yaml |
+| Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields | buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10 |
+| DRFP + RandomForest | https://github.com/reymond-group/drfp | 2048 bit, radius 3, rings / sklearn RandomForestRegressor(1000) |

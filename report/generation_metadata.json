@@ -7,21 +7,21 @@
   "base_url": "https://api.upstage.ai/v1",
   "finish_reason": "stop",
   "usage": {
-    "prompt_tokens": 14273,
-    "completion_tokens": 13734,
-    "total_tokens": 28007,
+    "prompt_tokens": 22572,
+    "completion_tokens": 20469,
+    "total_tokens": 43041,
     "prompt_tokens_details": {
       "cached_tokens": 0,
       "audio_tokens": 0
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 6664,
+      "reasoning_tokens": 10524,
       "audio_tokens": 0,
       "accepted_prediction_tokens": 0,
       "rejected_prediction_tokens": 0
     }
   },
-  "prompt_chars": 34416,
-  "elapsed_sec": 47.8,
-  "generated_at": "2026-12-17 17:58:26"
+  "prompt_chars": 52255,
+  "elapsed_sec": 94.3,
+  "generated_at": "2026-12-18 00:47:19"
 }

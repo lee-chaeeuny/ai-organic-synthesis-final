@@ -361,8 +361,10 @@
    "role": "합성 조건",
    "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
    "version": "1.0-cpu 이미지",
-   "executed": false,
-   "note": "이미지 빌드와 모델 내려받기까지 완료. Rosetta 2 에뮬레이션에서 AVX 명령어를 쓸 수 없어 TensorFlow 추론이 기동하지 않았다."
+   "executed": true,
+   "note": "x86_64 리눅스(GitHub Codespaces)에서 실행했다. 반응 9건 전부에 대해 상위 3개 조건과 온도를 받았다. Apple Silicon 에서는 TensorFlow 가 요구하는 AVX 명령어를 에뮬레이션 계층이 제공하지 않아 추론이 기동하지 않았다.",
+   "environment": "x86_64 리눅스 (GitHub Codespaces)",
+   "endpoint": "POST /api/v1/condition"
   },
   "Parrot": {
    "role": "합성 조건",
@@ -410,5 +412,178 @@
   "environment": "x86_64 리눅스 (GitHub Codespaces). 애플 실리콘에서는 TensorFlow가 요구하는 AVX 명령어를 에뮬레이션 계층이 제공하지 않아 추론이 되지 않았다.",
   "endpoint": "POST /api/v1/condition",
   "role_label_note": "API 응답의 역할 이름표는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 화합물 정체를 기준으로 다시 분류했다."
+ },
+ "derived": {
+  "condition_agreements": [
+   {
+    "id": "rxn001",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 3,
+    "shared": "메탄올"
+   },
+   {
+    "id": "rxn002",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 1,
+    "shared": "DIPEA + DMF"
+   },
+   {
+    "id": "rxn002",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 2,
+    "shared": "DMF"
+   },
+   {
+    "id": "rxn002",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 3,
+    "shared": "DMF"
+   },
+   {
+    "id": "rxn004",
+    "reaction_class_ko": "싸이오에터 산화 (mCPBA)",
+    "rank": 1,
+    "shared": "다이클로로메탄"
+   },
+   {
+    "id": "rxn004",
+    "reaction_class_ko": "싸이오에터 산화 (mCPBA)",
+    "rank": 2,
+    "shared": "클로로포름"
+   },
+   {
+    "id": "rxn004",
+    "reaction_class_ko": "싸이오에터 산화 (mCPBA)",
+    "rank": 3,
+    "shared": "다이클로로메탄"
+   },
+   {
+    "id": "rxn006",
+    "reaction_class_ko": "Buchwald-Hartwig 아민화",
+    "rank": 1,
+    "shared": "Xantphos"
+   },
+   {
+    "id": "rxn006",
+    "reaction_class_ko": "Buchwald-Hartwig 아민화",
+    "rank": 3,
+    "shared": "1,4-다이옥산"
+   },
+   {
+    "id": "rxn007",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 1,
+    "shared": "톨루엔 + 트라이메틸알루미늄(AlMe3)"
+   },
+   {
+    "id": "rxn007",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 2,
+    "shared": "톨루엔"
+   },
+   {
+    "id": "rxn008",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 2,
+    "shared": "DMF"
+   },
+   {
+    "id": "rxn008",
+    "reaction_class_ko": "아미드 결합 형성",
+    "rank": 3,
+    "shared": "DIPEA + DMF"
+   }
+  ],
+  "condition_agreement_ids": [
+   "rxn001",
+   "rxn002",
+   "rxn004",
+   "rxn006",
+   "rxn007",
+   "rxn008"
+  ],
+  "condition_agreement_count": 13,
+  "applicability": {
+   "yieldbert": {
+    "count": 0,
+    "ids": [],
+    "total": 9
+   },
+   "drfp": {
+    "count": 1,
+    "ids": [
+     "rxn006"
+    ],
+    "total": 9
+   }
+  },
+  "bond_strategies": [
+   {
+    "product": "이매티닙",
+    "n": 4,
+    "reactions": [
+     {
+      "id": "rxn000",
+      "reaction_class_ko": "SNAr (염소 이탈기)",
+      "reactants": "2-클로로-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+      "policy_probability": "0.0006"
+     },
+     {
+      "id": "rxn003",
+      "reaction_class_ko": "SNAr (설폭사이드 이탈기)",
+      "reactants": "2-(메틸설피닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+      "policy_probability": "0.0004"
+     },
+     {
+      "id": "rxn005",
+      "reaction_class_ko": "SNAr (설폰 이탈기)",
+      "reactants": "2-(메틸설포닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+      "policy_probability": "0.0002"
+     },
+     {
+      "id": "rxn006",
+      "reaction_class_ko": "Buchwald-Hartwig 아민화",
+      "reactants": "4-(피리딘-3-일)피리미딘-2-아민 + N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+      "policy_probability": "0.0001"
+     }
+    ]
+   },
+   {
+    "product": "N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+    "n": 2,
+    "reactions": [
+     {
+      "id": "rxn001",
+      "reaction_class_ko": "아미드 결합 형성",
+      "reactants": "4-메틸벤젠-1,3-다이아민 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트",
+      "policy_probability": "0.6082"
+     },
+     {
+      "id": "rxn002",
+      "reaction_class_ko": "아미드 결합 형성",
+      "reactants": "4-메틸벤젠-1,3-다이아민 + 4-[(4-메틸피페라진-1-일)메틸]벤조산",
+      "policy_probability": "0.0996"
+     }
+    ]
+   },
+   {
+    "product": "N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+    "n": 2,
+    "reactions": [
+     {
+      "id": "rxn007",
+      "reaction_class_ko": "아미드 결합 형성",
+      "reactants": "3-브로모-4-메틸아닐린 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트",
+      "policy_probability": "0.7952"
+     },
+     {
+      "id": "rxn008",
+      "reaction_class_ko": "아미드 결합 형성",
+      "reactants": "3-브로모-4-메틸아닐린 + 4-[(4-메틸피페라진-1-일)메틸]벤조산",
+      "policy_probability": "0.0779"
+     }
+    ]
+   }
+  ]
  }
 }

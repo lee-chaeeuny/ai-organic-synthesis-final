@@ -59,7 +59,7 @@ skill/synthesis-report/
 2. **경로 예측** AiZynthFinder를 실행해 `aizynth_route.json.gz`, `aizynth_routes_summary.csv`, `aizynth_reactions_forward.csv`를 저장한다. SynthEx도 실행해 `synthex_manifest.json`, `synthex_strategies.json`을 남긴다.
 3. **경로 채택** `08_organize.py --route <번호>`. 이 스크립트는 단계 순서를 세우고, 모든 반응물이 재고 전구체이거나 앞 단계 생성물인지, 마지막 생성물이 목표물인지 검증한다. 검증에 실패하면 이어지는 경로 번호를 알려주고 멈춘다. 같은 실행에서 `step_notes.md`(조성 수지 포함), `model_versions.json`, `failures.md`를 만든다.
 4. **이름 확인** `07_names.py`. 구조로 PubChem을 조회해 CID와 IUPAC 이름을 `names.json`에 남긴다. **이름을 새로 지어내지 않는다.** 한글 이름이 없는 화합물은 SMILES 그대로 쓴다.
-5. **반응 조건** Parrot을 실행해 `parrot_raw.csv`를 저장하고, 화합물명으로 옮긴 `parrot_top3_named.csv`를 만든다. ASKCOS를 실행했으면 `askcos_raw.json`도 저장한다.
+5. **반응 조건** Parrot을 실행해 `parrot_raw.csv`를 저장하고, 화합물명으로 옮긴 `parrot_top3_named.csv`를 만든다. ASKCOS context_recommender 컨테이너를 띄우고 `run_askcos.py`로 모든 반응을 보내 `askcos_raw.json`을 저장한 뒤, `10_askcos.py`로 `tables/askcos_top3.csv`와 `tables/conditions_model_compare.csv`를 만들고 `summary.json`의 `askcos` 항목을 채운다.
 6. **산출율** `05_yields_v3.py`(Yield-BERT)와 `06_drfp_rf.py`(DRFP + 랜덤 포레스트)를 실행한다. 두 스크립트는 아래 "산출율 적용 판정"을 함께 기록한다.
 7. **취합** `python skill/synthesis-report/scripts/collect_results.py --dir results/<이름>`. `names_missing`에 나온 화합물은 `names.json`에 이름을 추가한다.
 8. **그림** `make_figures.py`, `draw_routes_hq.py`로 `report/figures/`를 채운다.
@@ -93,10 +93,14 @@ skill/synthesis-report/
 - **해석 주의** 자동 실행이 끝까지 가지 않을 수 있다. 완료한 단계와 중단 지점을 `failures.md`와 보고서 6절에 쓴다. 템플릿 기반 탐색이 재고 물질로 보고 멈춘 중간체를 SynthEx가 한 단계 더 분해하는 경우가 있다. 두 모델의 결과가 다르면 어느 쪽이 맞다고 쓰지 말고 차이를 그대로 적는다.
 
 ## ASKCOS context_recommender
-- **입력** JSON `{"smiles": "<반응 SMILES>", "reagents": [], "n_conditions": 3}`
-- **실행** CPU Docker 이미지를 띄우고 `POST http://localhost:9901/api/v2/condition/FP`
-- **출력** 후보마다 `agents`, `temperature`(K), `score`
-- **해석 주의** 온도는 켈빈이다(°C = K − 273.15). `amt`는 단위가 정의되지 않아 쓰지 않는다. `score`는 시약 점수의 곱이며 수율이 아니다. Apple Silicon에서 Rosetta 2로 돌리면 AVX 명령어가 없어 TensorFlow 추론이 기동하지 않는다. 그 경우 실행하지 않았다고 쓰고, **반응 온도를 내는 모델이 없다는 사실**을 6절과 8절에 함께 적는다.
+- **환경** 내부의 TensorFlow 2.7.4가 AVX 명령어를 요구한다. 애플 실리콘에서는 Rosetta 2도 QEMU도 컨테이너에 AVX를 전달하지 않아 추론이 기동하지 않는다. **x86_64 리눅스에서 실행한다.** 이 프로젝트는 GitHub Codespaces에서 돌렸다. 컨테이너 안에서 `grep -c avx /proc/cpuinfo`가 0이면 그 환경에서는 되지 않는다.
+- **가중치 준비** 저장소를 받은 뒤 `bash scripts/download_trained_models.sh`를 먼저 돌린다. 기본 Dockerfile은 코드만 넣고 학습된 가중치는 넣지 않는다. 받지 않으면 `app/resources/models/context/v1/model.json`을 찾지 못해 요청이 HTTP 500으로 떨어진다.
+- **실행** `docker build -t askcos_ctx:cpu .` 로 만든 뒤 가중치 폴더를 연결해 컨테이너를 띄운다. `curl localhost:9901/health`가 `{"message":"Alive!"}`를 내면 준비된 것이다.
+- **입력** `POST http://localhost:9901/api/v1/condition`, 본문 `{"smiles": "<반응물>.<반응물>>><생성물>", "n_conditions": 3, "with_smiles": false, "return_scores": true}`
+- **출력** 후보마다 `agents`(성분과 역할 이름표), `temperature`, `score`
+- **해석 주의 — 온도 단위** `temperature`는 **섭씨**다. 켈빈으로 보고 273.15를 빼지 않는다. 이 프로젝트의 출력은 17.9에서 159.8 사이이고, 켈빈으로 읽으면 전부 영하가 되어 성립하지 않는다. 산화 반응과 아미드 결합이 낮은 쪽에, 치환과 커플링이 높은 쪽에 놓인 것과도 맞는다. 설명할 때 자료에 없는 어림수를 끌어오지 말고 표에 있는 값만 쓴다.
+- **해석 주의 — 역할 이름표** 응답의 `REAGENT`와 `SOLVENT` 이름표는 모델 출력 자리 순서에 붙은 것이고 화합물의 화학적 역할과 일치하지 않는다. 이 프로젝트의 9개 반응 전부에서 용매로 알려진 화합물(DMF, 다이클로로메탄, 톨루엔)이 `REAGENT` 칸에, 시약으로 알려진 화합물(HATU, DIPEA, 트라이메틸알루미늄)이 `SOLVENT` 칸에 나왔다. **이름표를 쓰지 말고 화합물 정체로 다시 분류한다.** `CATALYST`는 그대로 쓴다. `10_askcos.py`가 이 재분류와 이온 쌍 묶기(예: 메톡사이드 이온 + 소듐 이온 → 소듐메톡사이드)를 한다. 보고서는 `askcos_top3.csv`의 `solvent`·`reagent`·`catalyst` 열을 그대로 쓴다.
+- **해석 주의 — 그 밖** `agents`의 `REACTANT` 항목은 입력 문자열을 마침표로 쪼개 되돌린 것이어서 생성물이 섞여 들어온다. 조건 성분으로 쓰지 않는다. `score`는 후보 순위 점수이며 수율도 확률도 아니다. 성분이 모두 비어 있는 후보가 나온다. 그때는 "조건 지정 없음"으로 쓰고 빈칸을 추측으로 채우지 않는다.
 
 ## Parrot
 - **입력** 반응 SMILES를 한 줄씩 적은 텍스트 파일
@@ -112,7 +116,7 @@ skill/synthesis-report/
 ## DRFP + 랜덤 포레스트
 - **입력** 조건 성분을 포함한 반응 SMILES (반응물·용매·염기 >> 생성물)
 - **실행** 저장소의 `data/az/az-2048-3-true.pkl.gz`에서 train+valid(577건)로 `RandomForestRegressor(n_estimators=1000)`를 학습하고 test(225건)로 성능을 잰다. 경로 반응은 `DrfpEncoder.encode(..., n_folded_length=2048, radius=3, rings=True)`로 지문을 만든다.
-- **해석 주의** **DRFP 자체는 지문이며 수율은 회귀 모델이 낸다.** 지문만 만들고 수율을 말하면 안 된다. 나무 간 예측 표준편차를 함께 보고한다. AstraZeneca 실험노트 자료는 고속 실험 자료보다 반응 공간이 넓어 성능이 크게 낮게 나온다. 낮은 R²를 모델 결함으로 쓰지 말고 자료 성격의 차이로 적는다.
+- **해석 주의** **DRFP 자체는 지문이며 수율은 회귀 모델이 낸다.** 지문만 만들고 수율을 말하면 안 된다. 나무 간 예측 표준편차를 함께 보고한다. AstraZeneca 실험노트 자료는 고속 실험 자료보다 반응 공간이 넓어 성능이 크게 낮게 나온다. 낮은 R²의 원인은 모델이 아니라 자료의 성격이다.
 
 # 산출율 적용 판정
 
@@ -130,7 +134,21 @@ skill/synthesis-report/
 
 판정은 **모델별로 따로** 한다. 한 모델이라도 세 조건을 모두 통과하면 **그 모델의 값이 그 반응의 보고 수율**이다. 두 모델이 모두 통과해야 하는 것이 아니다. 통과한 모델이 둘이면 Yield-BERT 값을 쓴다.
 
-**셋 다 "예"일 때만** 그 값을 수율로 보고한다. 적용 가능한 반응이 한 건이라도 있으면, 채택 경로 밖의 반응이라도 **6절 본문에 그 반응과 값을 따로 적는다.** 표 안에만 두고 넘어가지 않는다. 적용 가능한 반응이 하나도 없으면 그 사실을 한 문장으로 쓴다. 하나라도 "아니오"이면 원시 수치는 표에 진단값으로만 두고, 보고 수율은 "예측하지 못함"으로 쓴다. 적용 가능한 경우에도 나무 간 표준편차가 예측값에 맞먹으면 그 사실을 함께 쓴다.
+**셋 다 "예"일 때만** 그 값을 수율로 보고한다.
+
+**모델별 건수를 먼저 세고 쓴다.** `tables/all_reactions.csv` 의 `yieldbert_applicable` 과 `drfp_applicable` 에서 참인 행을 세어, 그 수와 어긋나지 않게 쓴다. 한 건이라도 참이면 "전부 적용 불가" 라고 쓸 수 없다.
+
+- 나쁜 예: "DRFP도 9건 전부에 적용 불가이다. rxn006은 DRFP 적용 가능으로 표시되었으나, 채택 경로 단계가 아니므로 보고 수율로 쓰지 않는다."
+- 좋은 예: "DRFP는 rxn006 한 건에 적용할 수 있었고 나머지 여덟 건은 반응 유형이 학습 범위 밖이어서 적용하지 못했다. rxn006은 채택 경로 밖의 반응이므로 채택 경로의 보고 수율에는 들어가지 않는다."
+
+산출율 절에 들어갈 항목 (작성 지시다. 이 표의 글자를 보고서로 옮기지 말고 항목만 보고 내용을 직접 쓴다)
+
+| 상황 | 6절 본문에 넣을 것 |
+|---|---|
+| 적용 가능한 반응 ≥ 1건 | 반응 번호 · 예측값 · 표준편차 · 채택 경로 포함 여부 (채택 경로 밖이어도) |
+| 적용 가능한 반응 0건 | 그 사실 한 문장 |
+| 세 조건 중 하나라도 "아니오" | 원시 수치는 표에 진단값으로만. 보고 수율 칸은 "예측하지 못함" |
+| 표준편차가 예측값에 맞먹음 | 그 사실을 같은 문단에 |
 
 단계 수율을 곱한 전체 수율이나 수율에 따른 경로 순위를 **만들지 않는다**.
 
@@ -159,6 +177,13 @@ skill/synthesis-report/
 19. 문헌·특허·실험 보고를 언급한 문장이 없다. 자료 밖 지식으로 경로나 조건을 정당화한 문장이 없다.
 20. 화합물 이름의 철자가 `names.json` 과 글자 단위로 같다.
 21. `check_text.py` 가 지적 0개를 보고한다. (URL 철자, 단위, 지침 문장, 자료 밖 근거를 기계로 확인한다)
+22. ASKCOS 온도를 섭씨로 썼다. 켈빈이라고 쓴 문장이나 273.15를 뺀 값이 없다.
+23. ASKCOS 성분의 역할을 `tables/askcos_top3.csv`의 `solvent`·`reagent`·`catalyst` 열 그대로 썼다. API 응답의 `REAGENT`·`SOLVENT` 이름표를 그대로 옮긴 문장이 없다.
+24. `tables/conditions_model_compare.csv`에서 두 모델 값이 모두 있는 반응은 5절에서 나란히 비교했다.
+25. `summary.json`의 `models`에서 `executed`가 참인 모델을 보고서에서 "실행하지 않음"으로 쓴 곳이 없다. 반대도 같다.
+26. 같은 표를 두 절에 넣지 않았다. 모델 목록 표는 3절과 9절에만, 전체 반응 표는 4절과 6절에 서로 다른 열로 한 번씩 있다.
+27. 4절에 `같은 결합에 대한 서로 다른 활성화 전략` 소제목이 있다.
+28. `conditions_model_compare.csv`에서 두 모델 성분이 겹치는 반응이 셋 이상이면, 5절에서 셋 이상을 짚었다.
 
 # 중단 조건
 
@@ -168,7 +193,22 @@ skill/synthesis-report/
 - `raw/route_reactions.json`의 마지막 단계 생성물이 `input.json`의 SMILES와 다르다
 - `yieldbert_route_results.json`에 `held_out_in_domain_controls`가 없다 (모델이 작동하는지 확인하지 않은 상태다)
 - Yield-BERT 대조군의 MAE가 15 %p를 넘는다 (모델을 잘못 불러온 신호다)
+- `tables/askcos_top3.csv`가 없거나, 행 수가 (반응 수 × 3)과 다르다
 - 보고서가 20쪽을 넘는다
+
+적용 가능 여부를 쓸 때는 어느 모델 이야기인지 문장마다 분명히 한다. 두 모델을 한 문단에서 비교할 때 한 문장에 한 모델만 넣는다. 특정 반응에만 해당하는 이야기면 그 문장 안에 반응 번호를 적는다.
+
+# 미리 계산해 둔 값
+
+아래는 스크립트가 표로 만들어 둔 것이다. **직접 세거나 찾지 말고 이 표를 쓴다.** 세어 보고 쓴 수와 표의 수가 다르면 표가 맞다.
+
+| 파일 | 담긴 것 | 쓰는 곳 |
+|---|---|---|
+| `tables/condition_agreements.csv` | 두 모델이 같은 순위에서 같은 성분을 낸 경우 전부 | 5절 |
+| `tables/bond_strategies.csv` | 같은 생성물을 만드는 서로 다른 반응 묶음 | 4절 활성화 전략 |
+| `summary.json` 의 `derived.applicability` | 모델별 적용 가능 반응 수와 번호 | 6절 |
+
+`derived.applicability` 는 모델마다 `count`(적용 가능 건수)와 `ids`(반응 번호), `total`(전체 반응 수)을 담는다. 6절에서 "몇 건에 적용할 수 있었고 몇 건에 적용할 수 없었다"를 쓸 때 이 값을 그대로 쓴다. `count` 가 0이 아닌 모델을 "전부 적용 불가"라고 쓰지 않는다.
 
 # 보고서 구성
 
@@ -178,15 +218,21 @@ skill/synthesis-report/
 |---|---|---|
 | 1. 서론 | 무엇을 어떤 모델로 했는지 세 문장 이내 | 그림: 목표 구조 |
 | 2. 대상 물질 선정 | `target_selection.md`와 구조에 근거한 선정 이유 | |
-| 3. 방법 | 모델 여섯과 실행 여부, 입력·출력 형식 | |
-| 4. 합성 경로 예측 결과 | 탐색 통계 / 고유 반응 전체 / 같은 결합에 대한 서로 다른 활성화 전략 / 개별 반응식 / **SynthEx 전략과 경로, 두 모델의 접근 차이** | 그림: 경로 트리·반응식, 표: `route_steps.csv` `route_alternatives.csv` `all_reactions.csv` |
-| 5. 합성 조건 예측 결과 | 반응마다 상위 3개 후보와 화학적 검토. `review_flags`에 걸린 후보는 반드시 표시 | 표: `all_conditions_top3.csv` |
-| 6. 산출율 예측 결과 | 두 모델의 원시 출력, 적용 판정과 이유, 보고 수율, 대조군 검증. **전체 9건의 원시 출력(`all_reactions.csv`)이 어느 범위에 분포하는지 실제 값으로 쓴다** | 표: `yields.csv` `model_checks.csv` |
-| 7. 종합 및 고찰 | 채택 경로의 단계별 조건과 수율을 모아 정리하고 채택 기준을 쓴다 | 표 |
+| 3. 방법 | 모델 여섯과 실행 여부, 입력·출력 형식. 저장소 주소는 9절에만 쓴다 | |
+| 4. 합성 경로 예측 결과 | 탐색 통계 / 고유 반응 전체 / **`### 같은 결합에 대한 서로 다른 활성화 전략` 소제목 필수.** 묶음은 `tables/bond_strategies.csv` 에 이미 계산되어 있다. **직접 찾지 말고 그 표의 묶음을 전부 소개한다.** 같은 생성물을 만드는 반응이 여러 건이면 한 묶음이고, 각 묶음에서 반응 번호와 반응 유형이 어떻게 다른지 쓴다 / 개별 반응식 / **SynthEx 전략과 경로, 두 모델의 접근 차이** | 그림: 경로 트리·반응식, 표: `route_steps.csv` `route_alternatives.csv` `all_reactions.csv`. 전체 반응 표에는 `id`, `reaction_class_ko`, `policy_probability`, `routes` 열만 넣는다. 반응물과 생성물 이름은 같은 절의 반응식 그림에 있으므로 뺀다. 수율 관련 열은 6절 표에만 넣는다 |
+| 5. 합성 조건 예측 결과 | 반응마다 **두 모델의** 상위 3개 후보와 화학적 검토. 두 모델이 같은 순위에서 같은 성분을 낸 경우는 `tables/condition_agreements.csv` 에 **전부 모아 두었다.** 직접 찾지 말고 그 표를 보고 쓴다. 반응 번호가 여러 개면 여러 개를 다 쓴다. `review_flags`에 걸린 후보는 반드시 표시. ASKCOS 온도는 섭씨로 쓴다 | 표: `conditions_model_compare.csv` **한 개만** 넣는다. 이 표에 두 모델 값이 모두 들어 있다. `all_conditions_top3.csv` 와 `askcos_top3.csv` 를 따로 넣으면 같은 수치가 세 번 나온다 |
+| 6. 산출율 예측 결과 | 두 모델의 원시 출력, 적용 판정과 이유, 보고 수율, 대조군 검증. **전체 9건의 원시 출력(`all_reactions.csv`)이 어느 범위에 분포하는지 실제 값으로 쓴다**. 원시 출력 표에는 `id`, `reaction_class_ko`와 수율 관련 열만 넣는다. 4절 표에 있는 `policy_probability`, `routes` 는 넣지 않는다 | 표: `yields.csv` `model_checks.csv` |
+| 7. 종합 및 고찰 | 채택 경로의 단계별 조건과 수율을 모아 정리하고 채택 기준을 쓴다. **모델 목록 표를 다시 넣지 않는다.** 모델 정보는 3절과 9절에 이미 있다 | 표 |
 | 8. AI 모델의 성능 및 한계점 | 아래 일곱 가지를 **각각 소제목으로 나누어** 쓴다. 표 한 개로 묶지 않는다 | 표 |
 | 9. 참고 | 모델 저장소와 버전 | 표 |
 
 보고서 첫 줄은 `# 이매티닙(Imatinib) 합성 경로·조건·산출율 예측 보고서` 처럼 **물질 이름이 들어간 제목**이다. 절은 그 아래 `## 1. 서론` 부터 시작한다.
+
+**분량은 20쪽을 넘지 않는다.** 분량을 늘리는 것은 대개 표다. 아래를 지킨다.
+
+- **같은 수치를 두 표에 넣지 않는다.** 한 표가 다른 표를 포함하면 포함하는 쪽만 넣는다.
+- 표의 열은 그 절에서 실제로 논하는 것만 남긴다. 긴 화합물 이름이 든 열은 같은 내용이 그림에 있으면 뺀다.
+- 표를 넣기 전에 그 수치가 앞 절의 표에 이미 있는지 본다. 있으면 넣지 않고 앞 표를 가리킨다.
 
 8절은 아래 일곱 소제목으로 나눈다. 각 소제목 아래에 **이 프로젝트에서 실제로 관찰한 내용**을 두세 문장씩 쓴다. 표 한 개로 묶어 한 줄씩 적지 않는다.
 
@@ -194,8 +240,8 @@ skill/synthesis-report/
 2. 재고 의존성 — 재고 목록이 탐색 결과를 어떻게 제한했는지
 3. 적용 범위 이탈 — 9건의 원시 출력이 어느 구간에 몰렸는지, 대조군과 어떻게 달랐는지
 4. 모델 간 불일치 — 두 경로 모델이 무엇을 다르게 냈는지
-5. 조건 예측의 한계 — 온도가 없는 점, 필수 촉매 누락, 성분끼리 반응하는 후보
-6. 미수행 모델 — 어디까지 갔고 왜 멈췄는지
+5. 조건 예측의 한계 — API가 붙인 역할 이름표가 화학적 역할과 어긋나는 점, Parrot이 온도를 내지 않는 점, 필수 촉매 누락, 성분끼리 반응하는 후보, 두 모델이 서로 다른 조건을 제시한 반응
+6. 실행 환경의 제약 — 어느 모델이 어떤 하드웨어 제약에 걸렸고 어떻게 우회했는지. 우회하지 못한 것이 있으면 어디까지 갔고 왜 멈췄는지
 7. 점수의 해석 — 각 점수가 무엇이고 무엇이 아닌지
 
 절 번호는 1에서 9까지 한 자리 정수만 쓴다. **하위 제목에는 번호를 붙이지 않는다** (`### 탐색 통계`로 쓰고 `### 4.1 탐색 통계`로 쓰지 않는다). 소수점 번호는 검산기가 수치로 읽어 근거 없는 값으로 잡는다.
@@ -246,6 +292,9 @@ skill/synthesis-report/
 - **표 칸 안도 본문과 같은 규칙을 따른다.** 표에 지침 문장을 옮겨 적지 않는다.
   - 나쁜 예: `| 재현성 | 같은 입력으로 다시 작성해도 결론이 같아야 한다. |`
   - 좋은 예: `| 재현성 | AiZynthFinder 의 경로 집합과 적용 판정은 같은 입력에서 같았다. |`
+- **자료 파일에 들어 있는 문장도 그대로 옮기지 않는다.** `failures.md`, `step_notes.md`, `target_selection.md` 는 작업 기록이어서 "~쓰지 않는다", "~확인한다" 같은 지시문이 섞여 있을 수 있다. 그 문장을 본문에 복사하면 보고서가 스스로에게 지시하는 글이 된다. 거기 적힌 **사실만** 가져와 서술문으로 바꾼다.
+  - 나쁜 예: "폐기된 출력은 보고서에 쓰지 않는다."
+  - 좋은 예: "교정 전 출력은 집계에서 제외하였다."
 - 보고서의 마지막 문장까지 **"~하지 않는다", "~해야 한다", "~로 쓴다"로 끝나는 문장이 없는지** 확인한다. 있으면 관찰이나 판단을 서술하는 문장으로 바꾼다.
   - 나쁜 예: "서로 다른 모델의 점수를 비교하지 않는다."
   - 좋은 예: "세 모델의 점수는 정의가 서로 달라 같은 축에 두고 비교할 수 없다."
@@ -272,6 +321,65 @@ skill/synthesis-report/
 같은 입력으로 다시 작성해도 채택 경로, 조건 후보, 적용 판정, 결론이 같아야 한다.
 
 문체가 어색하거나 결과가 달라지면 **`report.md`를 직접 고치지 않는다.** 이 파일의 규칙(문체와 근거, 보고서 구성, 판정 규칙, 호출 설정)을 고쳐서 다시 생성한다.
+
+# 반드시 들어갈 표
+
+분량을 줄일 때 아래 네 가지는 줄이는 대상이 아니다. 하나라도 빠지면
+`check_tables.py` 가 잡아낸다. 같은 수치를 두 번 쓰지 말라는 규칙보다 이 규칙이 앞선다.
+
+| 절 | 표 | 자료 | 넣는 방법 |
+|---|---|---|---|
+| 4 | 경로 대안 전체 | `tables/route_alternatives.csv` | 모든 행을 넣는다. 탐색된 경로가 몇 개든 전부다. 전구체 열을 포함한다 |
+| 6 | 전체 반응 원시 출력 | `tables/all_reactions.csv` | 모든 행을 넣는다. 범위만 글로 쓰고 표를 빼면 안 된다 |
+| 6 | 대조군 검증 | `tables/model_checks.csv` | `대조` 로 시작하는 행을 전부 넣는다. 요약하지 않는다 |
+| 6 | 적용 가능한 반응의 값 | `tables/all_reactions.csv` | 적용 가능이 참인 반응은 예측값과 나무 간 표준편차를 **본문 문장에** 숫자로 적는다 |
+
+마지막 항목을 특히 조심한다. 적용 가능한 반응이 한 건뿐일 때 "적용할 수 있었다" 까지만
+쓰고 값을 빼먹기 쉽다. 그 한 건이 이 프로젝트에서 수율 모델이 실제로 동작한 유일한
+사례이므로, 숫자가 없으면 결과를 보고하지 않은 것이 된다. 표준편차가 예측값에 맞먹으면
+그 사실도 같은 문단에 쓴다.
+
+표에는 번호와 제목을 붙이고(표 1, 표 2 ...), 본문에서 그 번호로 가리킨다.
+
+# 표 머리글과 문장 표기
+
+**표의 머리글은 한국어로 바꿔 쓴다.** 자료 파일의 열 이름을 그대로 쓰지 않는다.
+아래 대응표를 쓰고, 여기 없는 열은 뜻이 통하는 짧은 한국어로 옮긴다.
+
+| 열 이름 | 표 머리글 | 열 이름 | 표 머리글 |
+|---|---|---|---|
+| `route_id` `route_index` `routes` | 경로 번호 | `yieldbert_raw_percent` | Yield-BERT 원시(%) |
+| `n_steps` `forward_step` | 단계 | `drfp_raw_percent` | DRFP 원시(%) |
+| `n_precursors` | 전구체 수 | `drfp_tree_std_pp` | DRFP 나무 간 표준편차(%p) |
+| `n_in_stock` | 재고 보유 수 | `yieldbert_applicable` | Yield-BERT 적용 |
+| `precursors` | 전구체 | `drfp_applicable` | DRFP 적용 |
+| `score` | 점수 | `reported_yield_percent` | 보고 수율 |
+| `id` | 반응 ID | `yieldbert_reason` `drfp_reason` | 적용 판정 사유 |
+| `reaction_class_ko` | 반응 유형 | `reactants` | 반응물 |
+| `policy_probability` | 정책 확률 | `product` | 생성물 |
+| `rank` | 순위 | `product_formula` | 분자식 |
+| `parrot_components` | Parrot 성분 | `atoms_lost` | 빠진 원자 |
+| `parrot_score` | Parrot 점수 | `reactant_stock` | 반응물 재고 |
+| `askcos_solvent` | ASKCOS 용매 | `verdict` | 판정 |
+| `askcos_reagent` | ASKCOS 시약 | `critic_notes` | Critic 의견 |
+| `askcos_catalyst` | ASKCOS 촉매 | `model` | 모델 |
+| `askcos_temperature_c` | ASKCOS 온도(℃) | `check` | 항목 |
+| `askcos_score` | ASKCOS 점수 | `value` | 값 |
+| `shared` | 공통 성분 | | |
+
+적용 칸의 `True` `False` 는 **적용 / 적용 불가** 로 쓴다. 참·거짓이라고 쓰지 않는다.
+
+**자료 파일 이름과 필드명을 본문 문장에 쓰지 않는다.** 보고서를 읽는 사람은 그 파일을
+보지 않는다. 아래처럼 바꾼다.
+
+| 쓰지 않는다 | 이렇게 쓴다 |
+|---|---|
+| 탐색된 경로는 `route_alternatives.csv` 에 정리되어 있다 | 탐색된 경로는 표 1과 같다 |
+| `bond_strategies.csv` 에 계산되어 있는 묶음을 그대로 소개한다 | (이 문장을 아예 쓰지 않고 바로 묶음을 설명한다) |
+| `condition_agreements.csv` 에 계산되어 있는 합의 사례를 소개한다 | (바로 사례를 쓴다) |
+| `summary.json` 의 `derived.applicability` 에 정리되어 있다. Yield-BERT 는 count 0, ids [], total 9 다 | Yield-BERT 는 9건 가운데 적용 가능한 반응이 없었고, DRFP 는 9건 가운데 rxn006 한 건이었다 |
+
+자료가 어디서 왔는지는 표 번호로 가리킨다. 파일 이름은 스킬 안에만 둔다.
 
 
 ---
@@ -308,8 +416,16 @@ skill/synthesis-report/
       "flag": "3-클로로과벤조산 (mCPBA) + 수산화나트륨: 과산이 염기와 반응해 산화제로 쓰이지 못한다"
     }
   ],
-  "askcos": "환경 제약으로 실행하지 않았다. 반응 온도를 내는 모델이 없다.",
-  "temperature_predicted": false,
+  "askcos_run": {
+    "executed": true,
+    "reactions": 9,
+    "conditions_per_reaction": 3,
+    "environment": "x86_64 리눅스 (GitHub Codespaces). 애플 실리콘에서는 TensorFlow가 요구하는 AVX 명령어를 에뮬레이션 계층이 제공하지 않아 추론이 되지 않았다.",
+    "endpoint": "POST /api/v1/condition",
+    "role_label_note": "API 응답의 역할 이름표는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 화합물 정체를 기준으로 다시 분류했다."
+  },
+  "askcos_note": "API 응답의 역할 이름표는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 화합물 정체를 기준으로 다시 분류했다.",
+  "temperature_predicted": true,
   "yield_checks": {
     "yieldbert": {
       "model": "Yield-BERT (rxn_yields)",
@@ -406,6 +522,179 @@ skill/synthesis-report/
       "mean_baseline_mae_pp": 25.59
     }
   },
+  "derived": {
+    "condition_agreements": [
+      {
+        "id": "rxn001",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 3,
+        "shared": "메탄올"
+      },
+      {
+        "id": "rxn002",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 1,
+        "shared": "DIPEA + DMF"
+      },
+      {
+        "id": "rxn002",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 2,
+        "shared": "DMF"
+      },
+      {
+        "id": "rxn002",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 3,
+        "shared": "DMF"
+      },
+      {
+        "id": "rxn004",
+        "reaction_class_ko": "싸이오에터 산화 (mCPBA)",
+        "rank": 1,
+        "shared": "다이클로로메탄"
+      },
+      {
+        "id": "rxn004",
+        "reaction_class_ko": "싸이오에터 산화 (mCPBA)",
+        "rank": 2,
+        "shared": "클로로포름"
+      },
+      {
+        "id": "rxn004",
+        "reaction_class_ko": "싸이오에터 산화 (mCPBA)",
+        "rank": 3,
+        "shared": "다이클로로메탄"
+      },
+      {
+        "id": "rxn006",
+        "reaction_class_ko": "Buchwald-Hartwig 아민화",
+        "rank": 1,
+        "shared": "Xantphos"
+      },
+      {
+        "id": "rxn006",
+        "reaction_class_ko": "Buchwald-Hartwig 아민화",
+        "rank": 3,
+        "shared": "1,4-다이옥산"
+      },
+      {
+        "id": "rxn007",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 1,
+        "shared": "톨루엔 + 트라이메틸알루미늄(AlMe3)"
+      },
+      {
+        "id": "rxn007",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 2,
+        "shared": "톨루엔"
+      },
+      {
+        "id": "rxn008",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 2,
+        "shared": "DMF"
+      },
+      {
+        "id": "rxn008",
+        "reaction_class_ko": "아미드 결합 형성",
+        "rank": 3,
+        "shared": "DIPEA + DMF"
+      }
+    ],
+    "condition_agreement_ids": [
+      "rxn001",
+      "rxn002",
+      "rxn004",
+      "rxn006",
+      "rxn007",
+      "rxn008"
+    ],
+    "condition_agreement_count": 13,
+    "applicability": {
+      "yieldbert": {
+        "count": 0,
+        "ids": [],
+        "total": 9
+      },
+      "drfp": {
+        "count": 1,
+        "ids": [
+          "rxn006"
+        ],
+        "total": 9
+      }
+    },
+    "bond_strategies": [
+      {
+        "product": "이매티닙",
+        "n": 4,
+        "reactions": [
+          {
+            "id": "rxn000",
+            "reaction_class_ko": "SNAr (염소 이탈기)",
+            "reactants": "2-클로로-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+            "policy_probability": "0.0006"
+          },
+          {
+            "id": "rxn003",
+            "reaction_class_ko": "SNAr (설폭사이드 이탈기)",
+            "reactants": "2-(메틸설피닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+            "policy_probability": "0.0004"
+          },
+          {
+            "id": "rxn005",
+            "reaction_class_ko": "SNAr (설폰 이탈기)",
+            "reactants": "2-(메틸설포닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+            "policy_probability": "0.0002"
+          },
+          {
+            "id": "rxn006",
+            "reaction_class_ko": "Buchwald-Hartwig 아민화",
+            "reactants": "4-(피리딘-3-일)피리미딘-2-아민 + N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+            "policy_probability": "0.0001"
+          }
+        ]
+      },
+      {
+        "product": "N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+        "n": 2,
+        "reactions": [
+          {
+            "id": "rxn001",
+            "reaction_class_ko": "아미드 결합 형성",
+            "reactants": "4-메틸벤젠-1,3-다이아민 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트",
+            "policy_probability": "0.6082"
+          },
+          {
+            "id": "rxn002",
+            "reaction_class_ko": "아미드 결합 형성",
+            "reactants": "4-메틸벤젠-1,3-다이아민 + 4-[(4-메틸피페라진-1-일)메틸]벤조산",
+            "policy_probability": "0.0996"
+          }
+        ]
+      },
+      {
+        "product": "N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+        "n": 2,
+        "reactions": [
+          {
+            "id": "rxn007",
+            "reaction_class_ko": "아미드 결합 형성",
+            "reactants": "3-브로모-4-메틸아닐린 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트",
+            "policy_probability": "0.7952"
+          },
+          {
+            "id": "rxn008",
+            "reaction_class_ko": "아미드 결합 형성",
+            "reactants": "3-브로모-4-메틸아닐린 + 4-[(4-메틸피페라진-1-일)메틸]벤조산",
+            "policy_probability": "0.0779"
+          }
+        ]
+      }
+    ]
+  },
   "yield_per_step": {
     "rxn001": {
       "yieldbert_raw_percent": 47.43,
@@ -469,8 +758,10 @@ skill/synthesis-report/
       "role": "합성 조건",
       "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
       "version": "1.0-cpu 이미지",
-      "executed": false,
-      "note": "이미지 빌드와 모델 내려받기까지 완료. Rosetta 2 에뮬레이션에서 AVX 명령어를 쓸 수 없어 TensorFlow 추론이 기동하지 않았다."
+      "executed": true,
+      "note": "x86_64 리눅스(GitHub Codespaces)에서 실행했다. 반응 9건 전부에 대해 상위 3개 조건과 온도를 받았다. Apple Silicon 에서는 TensorFlow 가 요구하는 AVX 명령어를 에뮬레이션 계층이 제공하지 않아 추론이 기동하지 않았다.",
+      "environment": "x86_64 리눅스 (GitHub Codespaces)",
+      "endpoint": "POST /api/v1/condition"
     },
     "Parrot": {
       "role": "합성 조건",
@@ -549,6 +840,101 @@ rxn005,SNAr (설폰 이탈기),2-(메틸설포닐)-4-(피리딘-3-일)피리미�
 rxn006,Buchwald-Hartwig 아민화,4-(피리딘-3-일)피리미딘-2-아민 + N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드,이매티닙,0.0001,6,31.63,31.26,27.56,False,True
 rxn007,아미드 결합 형성,3-브로모-4-메틸아닐린 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트,N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드,0.7952,6,53.0,26.92,30.1,False,False
 rxn008,아미드 결합 형성,3-브로모-4-메틸아닐린 + 4-[(4-메틸피페라진-1-일)메틸]벤조산,N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드,0.0779,7,41.52,31.2,32.2,False,False
+```
+## tables/askcos_top3.csv
+
+```csv
+id,reaction_class_ko,rank,solvent,reagent,catalyst,temperature_c,score
+rxn000,SNAr (염소 이탈기),1,"1,4-다이옥산",,,119.2,0.1009
+rxn000,SNAr (염소 이탈기),2,,,,149.0,0.0793
+rxn000,SNAr (염소 이탈기),3,피리딘,,,126.7,0.0571
+rxn001,아미드 결합 형성,1,메탄올,소듐메톡사이드,,50.8,0.1039
+rxn001,아미드 결합 형성,2,,,,135.1,0.0665
+rxn001,아미드 결합 형성,3,메탄올,,,65.0,0.0515
+rxn002,아미드 결합 형성,1,DMF,HBTU + DIPEA,,27.9,0.1427
+rxn002,아미드 결합 형성,2,DMF,DIPEA,HATU,25.8,0.137
+rxn002,아미드 결합 형성,3,DMF,DIPEA + HATU (N-결합 이성질체) + 헥사플루오로인산 이온,,26.6,0.1029
+rxn003,SNAr (설폭사이드 이탈기),1,,,,151.1,0.2392
+rxn003,SNAr (설폭사이드 이탈기),2,톨루엔,,,124.9,0.1001
+rxn003,SNAr (설폭사이드 이탈기),3,톨루엔,p-TsOH,,113.4,0.0384
+rxn004,싸이오에터 산화 (mCPBA),1,다이클로로메탄,,,17.9,0.809
+rxn004,싸이오에터 산화 (mCPBA),2,클로로포름,,,24.1,0.0441
+rxn004,싸이오에터 산화 (mCPBA),3,에틸 아세테이트 + 다이클로로메탄,,,19.6,0.0149
+rxn005,SNAr (설폰 이탈기),1,DMF,탄산칼륨,,107.6,0.1192
+rxn005,SNAr (설폰 이탈기),2,DMF,수소화나트륨 (NaH),,72.8,0.0842
+rxn005,SNAr (설폰 이탈기),3,DMF,,,110.3,0.0658
+rxn006,Buchwald-Hartwig 아민화,1,톨루엔,소듐 tert-뷰톡사이드 (NaOtBu) + Xantphos,팔라듐-다이벤질리덴아세톤 [Pd(dba)],104.4,0.0532
+rxn006,Buchwald-Hartwig 아민화,2,,,,159.8,0.0199
+rxn006,Buchwald-Hartwig 아민화,3,"1,4-다이옥산",탄산세슘 + Xantphos,팔라듐-다이벤질리덴아세톤 [Pd(dba)],106.2,0.0164
+rxn007,아미드 결합 형성,1,톨루엔,트라이메틸알루미늄(AlMe3),,66.1,0.3949
+rxn007,아미드 결합 형성,2,톨루엔,포타슘 tert-뷰톡사이드 (KOtBu),,83.2,0.1901
+rxn007,아미드 결합 형성,3,톨루엔,소듐 tert-뷰톡사이드 (NaOtBu),,79.6,0.0649
+rxn008,아미드 결합 형성,1,DMF,EDC 염산염 + 1-하이드록시벤조트라이아졸 (HOBt),,22.6,0.2766
+rxn008,아미드 결합 형성,2,DMF,PyBOP + DIPEA,,25.5,0.071
+rxn008,아미드 결합 형성,3,DMF,HBTU + DIPEA,,26.3,0.0625
+```
+## tables/bond_strategies.csv
+
+```csv
+product,id,reaction_class_ko,reactants
+이매티닙,rxn000,SNAr (염소 이탈기),2-클로로-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드
+이매티닙,rxn003,SNAr (설폭사이드 이탈기),2-(메틸설피닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드
+이매티닙,rxn005,SNAr (설폰 이탈기),2-(메틸설포닐)-4-(피리딘-3-일)피리미딘 + N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드
+이매티닙,rxn006,Buchwald-Hartwig 아민화,4-(피리딘-3-일)피리미딘-2-아민 + N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드
+N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드,rxn001,아미드 결합 형성,"4-메틸벤젠-1,3-다이아민 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트"
+N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드,rxn002,아미드 결합 형성,"4-메틸벤젠-1,3-다이아민 + 4-[(4-메틸피페라진-1-일)메틸]벤조산"
+N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드,rxn007,아미드 결합 형성,3-브로모-4-메틸아닐린 + 메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트
+N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드,rxn008,아미드 결합 형성,3-브로모-4-메틸아닐린 + 4-[(4-메틸피페라진-1-일)메틸]벤조산
+```
+## tables/condition_agreements.csv
+
+```csv
+id,reaction_class_ko,rank,shared
+rxn001,아미드 결합 형성,3,메탄올
+rxn002,아미드 결합 형성,1,DIPEA + DMF
+rxn002,아미드 결합 형성,2,DMF
+rxn002,아미드 결합 형성,3,DMF
+rxn004,싸이오에터 산화 (mCPBA),1,다이클로로메탄
+rxn004,싸이오에터 산화 (mCPBA),2,클로로포름
+rxn004,싸이오에터 산화 (mCPBA),3,다이클로로메탄
+rxn006,Buchwald-Hartwig 아민화,1,Xantphos
+rxn006,Buchwald-Hartwig 아민화,3,"1,4-다이옥산"
+rxn007,아미드 결합 형성,1,톨루엔 + 트라이메틸알루미늄(AlMe3)
+rxn007,아미드 결합 형성,2,톨루엔
+rxn008,아미드 결합 형성,2,DMF
+rxn008,아미드 결합 형성,3,DIPEA + DMF
+```
+## tables/conditions_model_compare.csv
+
+```csv
+id,reaction_class_ko,rank,parrot_components,parrot_score,askcos_solvent,askcos_reagent,askcos_catalyst,askcos_temperature_c,askcos_score
+rxn000,SNAr (염소 이탈기),1,"용매1: DMF, 시약1: DIPEA",-2.691,"1,4-다이옥산",,,119.2,0.1009
+rxn000,SNAr (염소 이탈기),2,"용매1: 1,4-다이옥산, 시약1: p-TsOH, 시약2: 물",-3.071,,,,149.0,0.0793
+rxn000,SNAr (염소 이탈기),3,"용매1: THF, 시약1: 수소화나트륨(NaH)",-3.628,피리딘,,,126.7,0.0571
+rxn001,아미드 결합 형성,1,"용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3)",-0.868,메탄올,소듐메톡사이드,,50.8,0.1039
+rxn001,아미드 결합 형성,2,용매1: 메탄올,-3.003,,,,135.1,0.0665
+rxn001,아미드 결합 형성,3,"용매1: 메탄올, 시약1: 소듐메톡사이드",-3.382,메탄올,,,65.0,0.0515
+rxn002,아미드 결합 형성,1,"용매1: DMF, 시약1: DIPEA, 시약2: HATU",-2.576,DMF,HBTU + DIPEA,,27.9,0.1427
+rxn002,아미드 결합 형성,2,"용매1: DMF, 시약1: CDI",-2.799,DMF,DIPEA,HATU,25.8,0.137
+rxn002,아미드 결합 형성,3,"용매1: DMF, 시약1: 트라이에틸아민, 시약2: HATU",-3.533,DMF,DIPEA + HATU (N-결합 이성질체) + 헥사플루오로인산 이온,,26.6,0.1029
+rxn003,SNAr (설폭사이드 이탈기),1,"용매1: 아이소프로판올, 시약1: p-TsOH, 시약2: 물",-2.098,,,,151.1,0.2392
+rxn003,SNAr (설폭사이드 이탈기),2,"용매1: 아이소프로판올, 시약1: TFA",-2.329,톨루엔,,,124.9,0.1001
+rxn003,SNAr (설폭사이드 이탈기),3,용매1: 아이소프로판올,-2.514,톨루엔,p-TsOH,,113.4,0.0384
+rxn004,싸이오에터 산화 (mCPBA),1,용매1: 다이클로로메탄,-1.202,다이클로로메탄,,,17.9,0.809
+rxn004,싸이오에터 산화 (mCPBA),2,용매1: 클로로포름,-2.036,클로로포름,,,24.1,0.0441
+rxn004,싸이오에터 산화 (mCPBA),3,"용매1: 다이클로로메탄, 시약1: 수산화나트륨",-2.477,에틸 아세테이트 + 다이클로로메탄,,,19.6,0.0149
+rxn005,SNAr (설폰 이탈기),1,용매1: 아이소프로판올,-2.103,DMF,탄산칼륨,,107.6,0.1192
+rxn005,SNAr (설폰 이탈기),2,"용매1: 아이소프로판올, 시약1: p-TsOH, 시약2: 물",-2.212,DMF,수소화나트륨 (NaH),,72.8,0.0842
+rxn005,SNAr (설폰 이탈기),3,"용매1: 아이소프로판올, 시약1: TFA",-2.862,DMF,,,110.3,0.0658
+rxn006,Buchwald-Hartwig 아민화,1,"용매1: 1,4-다이옥산, 시약1: Xantphos, 시약2: 탄산세슘",-2.056,톨루엔,소듐 tert-뷰톡사이드 (NaOtBu) + Xantphos,팔라듐-다이벤질리덴아세톤 [Pd(dba)],104.4,0.0532
+rxn006,Buchwald-Hartwig 아민화,2,"용매1: 1,4-다이옥산, 시약1: 탄산세슘",-2.498,,,,159.8,0.0199
+rxn006,Buchwald-Hartwig 아민화,3,"용매1: 1,4-다이옥산, 시약1: 아세트산칼륨",-2.499,"1,4-다이옥산",탄산세슘 + Xantphos,팔라듐-다이벤질리덴아세톤 [Pd(dba)],106.2,0.0164
+rxn007,아미드 결합 형성,1,"용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3)",-0.771,톨루엔,트라이메틸알루미늄(AlMe3),,66.1,0.3949
+rxn007,아미드 결합 형성,2,"용매1: 메탄올, 용매2: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3)",-2.289,톨루엔,포타슘 tert-뷰톡사이드 (KOtBu),,83.2,0.1901
+rxn007,아미드 결합 형성,3,"용매1: THF, 시약1: 아이소프로필마그네슘클로라이드",-3.211,톨루엔,소듐 tert-뷰톡사이드 (NaOtBu),,79.6,0.0649
+rxn008,아미드 결합 형성,1,"용매1: 염화티오닐(SOCl2), 시약1: 트라이에틸아민",-2.294,DMF,EDC 염산염 + 1-하이드록시벤조트라이아졸 (HOBt),,22.6,0.2766
+rxn008,아미드 결합 형성,2,"용매1: DMF, 시약1: 트라이에틸아민, 시약2: HATU",-2.656,DMF,PyBOP + DIPEA,,25.5,0.071
+rxn008,아미드 결합 형성,3,"용매1: DMF, 시약1: DIPEA, 시약2: HATU",-2.963,DMF,HBTU + DIPEA,,26.3,0.0625
 ```
 ## tables/conditions_top3.csv
 
@@ -728,13 +1114,19 @@ Imatinib 과 Oseltamivir 에 동일한 모델군을 적용하여
 
 # 실행 실패와 중단 기록
 
-## ASKCOS context_recommender — 미실행
+## ASKCOS context_recommender — 환경을 바꿔 실행
+
+### 1차 시도 (Apple Silicon) — 실패
 - 중단 단계: 컨테이너 기동 후 추론 요청
-- 증상: 컨테이너는 Up 이지만 서비스가 응답하지 않는다.
+- 증상: 컨테이너는 Up 이지만 서비스가 응답하지 않았다.
 - 로그: `The TensorFlow library was compiled to use AVX instructions, but these aren't available on your machine.`
-- 원인: Apple Silicon 에서 linux/amd64 이미지를 Rosetta 2 로 돌리는 환경은 AVX 명령어를 제공하지 않는다.
-- 대체하지 않았다. 조건 예측은 Parrot 결과만 쓴다.
-- 영향: 반응 온도를 예측하는 모델이 없다. Parrot 의 공개 USPTO 설정은 온도를 내지 않는다.
+- 원인: Apple Silicon 에서 linux/amd64 이미지를 돌리는 환경에서는 AVX 명령어를 쓸 수 없었다. Docker Desktop 의 Rosetta 2 와 OrbStack 의 자체 에뮬레이션에서 각각 `grep -c avx /proc/cpuinfo` 가 0 이었다.
+
+### 2차 시도 (x86_64 리눅스) — 성공
+- 환경: GitHub Codespaces. 같은 확인 명령에서 AVX 가 2 로 나왔다.
+- 추가로 필요했던 것: 기본 Dockerfile 은 코드만 넣는다. `scripts/download_trained_models.sh` 로 학습된 가중치를 따로 내려받기 전에는 `app/resources/models/context/v1/model.json` 을 찾지 못해 요청이 HTTP 500 으로 떨어졌다.
+- 결과: 반응 9건 전부에 대해 상위 3개 조건을 받았다. 원본은 `raw/askcos_raw.json`, 정리본은 `tables/askcos_top3.csv` 에 있다.
+- 응답의 역할 이름표가 화학적 역할과 어긋났다. 9건 전부에서 용매가 `REAGENT` 칸에, 시약이 `SOLVENT` 칸에 나왔다. 화합물 정체를 기준으로 다시 분류한 값이 `tables/askcos_top3.csv` 의 `solvent`·`reagent`·`catalyst` 열이다.
 
 ## SynthEx — 부분 실행
 - 완료: 전략 생성, 경로 3건 구성, Critic 검토
@@ -747,7 +1139,7 @@ Imatinib 과 Oseltamivir 에 동일한 모델군을 적용하여
 - 원인: 일반 BERT 토크나이저로 불러 SMILES 가 잘못 분절되었고, 표준화 역변환을 적용하지 않았다.
 - 조치: `rxn_yields.core.SmilesClassificationModel` 로 바꾸고 학습셋 평균·표준편차로 역변환했다.
 - 교정 후: 학습 외 300건에서 MAE 4.14 %p, R² 0.9497, 순위 뒤바뀜 0/66쌍
-- 폐기한 출력은 `data/yields/_DISCARDED_yields_predicted.csv` 로 옮겼고 보고서에 쓰지 않는다.
+- 폐기한 출력은 `data/yields/_DISCARDED_yields_predicted.csv` 로 옮겼다. 교정 전 값은 이후 어느 집계에도 반영하지 않았다.
 
 ## report/figures/ 에 있는 그림
 

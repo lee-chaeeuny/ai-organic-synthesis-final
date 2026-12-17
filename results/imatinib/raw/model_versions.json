@@ -1,55 +1,57 @@
 {
-  "models": {
-    "AiZynthFinder": {
-      "role": "합성 경로",
-      "repository": "https://github.com/MolecularAI/aizynthfinder",
-      "version": "4.4.1",
-      "policy": "uspto",
-      "stock": "zinc",
-      "executed": true
-    },
-    "SynthEx": {
-      "role": "합성 경로",
-      "repository": "https://github.com/schwallergroup/synthex/tree/submission",
-      "version": "submission 브랜치",
-      "llm": "Gemini",
-      "executed": true,
-      "note": "경로 3건 생성. analyses 단계는 LLM 호출 한도로 미완료."
-    },
-    "ASKCOS context_recommender": {
-      "role": "합성 조건",
-      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
-      "version": "1.0-cpu 이미지",
-      "executed": false,
-      "note": "이미지 빌드와 모델 내려받기까지 완료. Rosetta 2 에뮬레이션에서 AVX 명령어를 쓸 수 없어 TensorFlow 추론이 기동하지 않았다."
-    },
-    "Parrot": {
-      "role": "합성 조건",
-      "repository": "https://github.com/wangxr0526/Parrot",
-      "config": "config_inference_use_uspto.yaml",
-      "executed": true,
-      "note": "공개 USPTO 설정은 온도를 예측하지 않는다."
-    },
-    "Yield-BERT (rxn_yields)": {
-      "role": "산출율(수율)",
-      "repository": "https://github.com/rxn4chemistry/rxn_yields",
-      "checkpoint": "buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
-      "model_class": "rxn_yields.core.SmilesClassificationModel",
-      "executed": true
-    },
-    "DRFP + RandomForest": {
-      "role": "산출율(수율)",
-      "repository": "https://github.com/reymond-group/drfp",
-      "fingerprint": "2048 bit, radius 3, rings",
-      "regressor": "sklearn RandomForestRegressor(1000)",
-      "training_data": "AstraZeneca ELN (data/az)",
-      "executed": true
-    }
+ "models": {
+  "AiZynthFinder": {
+   "role": "합성 경로",
+   "repository": "https://github.com/MolecularAI/aizynthfinder",
+   "version": "4.4.1",
+   "policy": "uspto",
+   "stock": "zinc",
+   "executed": true
   },
-  "environment": {
-    "python": "3.11.18",
-    "platform": "macOS-15.7.4-arm64-arm-64bit",
-    "rdkit": "2026.09.2",
-    "generated_at": "2026-12-17 15:17:12"
+  "SynthEx": {
+   "role": "합성 경로",
+   "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+   "version": "submission 브랜치",
+   "llm": "Gemini",
+   "executed": true,
+   "note": "경로 3건 생성. analyses 단계는 LLM 호출 한도로 미완료."
+  },
+  "ASKCOS context_recommender": {
+   "role": "합성 조건",
+   "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+   "version": "1.0-cpu 이미지",
+   "executed": true,
+   "note": "x86_64 리눅스(GitHub Codespaces)에서 실행했다. 반응 9건 전부에 대해 상위 3개 조건과 온도를 받았다. Apple Silicon 에서는 TensorFlow 가 요구하는 AVX 명령어를 에뮬레이션 계층이 제공하지 않아 추론이 기동하지 않았다.",
+   "environment": "x86_64 리눅스 (GitHub Codespaces)",
+   "endpoint": "POST /api/v1/condition"
+  },
+  "Parrot": {
+   "role": "합성 조건",
+   "repository": "https://github.com/wangxr0526/Parrot",
+   "config": "config_inference_use_uspto.yaml",
+   "executed": true,
+   "note": "공개 USPTO 설정은 온도를 예측하지 않는다."
+  },
+  "Yield-BERT (rxn_yields)": {
+   "role": "산출율(수율)",
+   "repository": "https://github.com/rxn4chemistry/rxn_yields",
+   "checkpoint": "buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+   "model_class": "rxn_yields.core.SmilesClassificationModel",
+   "executed": true
+  },
+  "DRFP + RandomForest": {
+   "role": "산출율(수율)",
+   "repository": "https://github.com/reymond-group/drfp",
+   "fingerprint": "2048 bit, radius 3, rings",
+   "regressor": "sklearn RandomForestRegressor(1000)",
+   "training_data": "AstraZeneca ELN (data/az)",
+   "executed": true
   }
+ },
+ "environment": {
+  "python": "3.11.18",
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "rdkit": "2026.09.2",
+  "generated_at": "2026-12-17 15:17:12"
+ }
 }

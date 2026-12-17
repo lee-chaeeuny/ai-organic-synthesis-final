@@ -57,10 +57,14 @@ def build_prompt(res_dir, fig_dir):
         "all_reactions_count": summary.get("all_reactions_count"),
         "route_alternatives_count": summary.get("route_alternatives_count"),
         "condition_conflicts": summary.get("condition_conflicts", []),
-        "askcos": summary["conditions"][list(summary["conditions"])[0]]["askcos_note"]
+        "askcos_run": summary.get("askcos_run"),
+        "askcos_note": summary["conditions"][list(summary["conditions"])[0]].get("askcos_note")
         if summary.get("conditions") else None,
-        "temperature_predicted": False,
+        "temperature_predicted": bool(
+            summary.get("conditions") and
+            any(v.get("temperature_predicted") for v in summary["conditions"].values())),
         "yield_checks": summary["yields"]["checks"],
+        "derived": summary.get("derived"),
         "yield_per_step": summary["yields"]["per_step"],
         "ranking_permitted": summary["yields"]["ranking_permitted"],
         "synthex": summary.get("synthex"),

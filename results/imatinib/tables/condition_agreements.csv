@@ -1,0 +1,14 @@
+﻿id,reaction_class_ko,rank,shared
+rxn001,아미드 결합 형성,3,메탄올
+rxn002,아미드 결합 형성,1,DIPEA + DMF
+rxn002,아미드 결합 형성,2,DMF
+rxn002,아미드 결합 형성,3,DMF
+rxn004,싸이오에터 산화 (mCPBA),1,다이클로로메탄
+rxn004,싸이오에터 산화 (mCPBA),2,클로로포름
+rxn004,싸이오에터 산화 (mCPBA),3,다이클로로메탄
+rxn006,Buchwald-Hartwig 아민화,1,Xantphos
+rxn006,Buchwald-Hartwig 아민화,3,"1,4-다이옥산"
+rxn007,아미드 결합 형성,1,톨루엔 + 트라이메틸알루미늄(AlMe3)
+rxn007,아미드 결합 형성,2,톨루엔
+rxn008,아미드 결합 형성,2,DMF
+rxn008,아미드 결합 형성,3,DIPEA + DMF
