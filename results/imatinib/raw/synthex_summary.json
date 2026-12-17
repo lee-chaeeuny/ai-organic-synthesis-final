@@ -1,0 +1,52 @@
+{
+  "model": "SynthEx",
+  "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+  "run_id": "b640d364cb585da2",
+  "target": "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1",
+  "provider": "gemini",
+  "status": "failed",
+  "current_stage": "analyses",
+  "n_strategies": 3,
+  "strategies": [
+    "Assemble the scaffold via amide coupling between 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride and 4-methyl-N1-(4-(pyridin-3-yl)pyrimidin-2-yl)benzene-1,3-diamine.",
+    "Construct the central pyrimidine core via condensation of 3-(dimethylamino)-1-(pyridin-3-yl)prop-2-en-1-one with N-(2-methyl-5-(4-((4-methylpiperazin-1-yl)methyl)benzamido)phenyl)guanidine under basic conditions.",
+    "Form the aryl C-N bond via Buchwald-Hartwig amination or nucleophilic aromatic substitution between 2-chloro-4-(pyridin-3-yl)pyrimidine and N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide."
+  ],
+  "n_routes": 3,
+  "routes": [
+    {
+      "route_index": 1,
+      "n_steps": 1,
+      "n_reaction_strings": 0,
+      "reaction_smiles": [],
+      "verdict": {
+        "balance_check": "Step S1: MISSING from precursors (present in product): none; SURPLUS in precursors (lost in the forward step): 1x Cl. The surplus Cl atom is chemically justified as the chloride leaving group eliminated during nucleophilic acyl substitution to form the amide bond. PASS.",
+        "is_satisfactory": true,
+        "status": "ok"
+      },
+      "critic_notes": "Amide coupling of 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride with 4-methyl-N1-(4-(pyridin-3-yl)pyrimidin-2-yl)benzene-1,3-diamine"
+    },
+    {
+      "route_index": 2,
+      "n_steps": 3,
+      "n_reaction_strings": 0,
+      "reaction_smiles": [],
+      "verdict": {
+        "status": "review_failed"
+      },
+      "critic_notes": "Cross-coupling of N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide with 2-chloro-4-(pyridin-3-yl)pyrimidine / Amide coupling of 4-methylbenzene-1,3-diamine with 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride / Suzuki-Miyaura cross-coupling of 2,4-dichloropyrimidine with pyridin-3-ylboronic acid"
+    },
+    {
+      "route_index": 3,
+      "n_steps": 1,
+      "n_reaction_strings": 0,
+      "reaction_smiles": [],
+      "verdict": {
+        "status": "review_failed"
+      },
+      "critic_notes": "Buchwald-Hartwig amination between 2-chloro-4-(pyridin-3-yl)pyrimidine and N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide to forge the central C-N bond"
+    }
+  ],
+  "representation": "SynthEx 는 경로를 원자 단위 편집 연산(ReactionJSON)으로 저장한다. AiZynthFinder 와 달리 반응 SMILES 형태의 기록이 없으므로 두 모델의 경로를 같은 표에 나란히 두지 않는다.",
+  "note": "analyses 단계는 LLM 호출 한도로 미완료."
+}

@@ -97,12 +97,12 @@ def build_prompt(res_dir, fig_dir):
         "- 그림은 `![설명](figures/파일명.png)` 형식으로 본문에 넣는다. 위 목록에 없는 그림을 쓰지 않는다.\n"
         "- 표는 마크다운 표로 다시 쓰되 수치는 위 CSV 값 그대로 옮긴다.\n"
         "- 자료에 없는 수치, 이름, 온도, 수율을 만들지 않는다.\n"
-        "- 마지막에 '# 완료 점검' 절을 두고 지침의 완료 점검 항목에 답한다.\n"
         "- 보고서 본문만 출력한다. 설명이나 머리말을 덧붙이지 않는다.\n")
     return "".join(parts)
 
 
 def call(base, key, model, prompt, reasoning, max_tokens, temperature, timeout):
+    """한 번 호출한다. 응답 JSON 을 그대로 돌려준다."""
     body = {
         "model": model,
         "messages": [
@@ -140,6 +140,9 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=32000)
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--retries", type=int, default=2, help="같은 설정으로 다시 시도할 횟수")
+    ap.add_argument("--fallback-reasoning", default="high",
+                    help="빈 응답이 이어지면 낮춰서 다시 시도할 값. 끄려면 빈 문자열")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 저장하고 끝낸다")
     args = ap.parse_args()
 
@@ -166,18 +169,46 @@ def main():
 
     key, src = api_key()
     print("키 출처: 환경변수 %s" % src)
-    print("\n생성 중 ... reasoning_effort=max 라 몇 분 걸린다")
-    t0 = time.time()
-    data = call(args.base_url, key, args.model, prompt,
-                args.reasoning, args.max_tokens, args.temperature, args.timeout)
-    dt = time.time() - t0
+
+    efforts = [args.reasoning]
+    if args.fallback_reasoning and args.reasoning != args.fallback_reasoning:
+        efforts.append(args.fallback_reasoning)
+
+    text, data, dt, used = "", None, 0.0, args.reasoning
+    attempt = 0
+    for eff in efforts:
+        for k in range(args.retries):
+            attempt += 1
+            print("\n[%d] 생성 중 ... reasoning_effort=%s" % (attempt, eff))
+            t0 = time.time()
+            data = call(args.base_url, key, args.model, prompt,
+                        eff, args.max_tokens, args.temperature, args.timeout)
+            dt = time.time() - t0
+            ch = (data.get("choices") or [{}])[0]
+            msg = ch.get("message") or {}
+            text = (msg.get("content") or "").strip()
+            if text:
+                used = eff
+                break
+            # 진단: 무엇이 비었는지 그대로 보여준다
+            u = data.get("usage") or {}
+            rsn = msg.get("reasoning")
+            print("   빈 응답 (%.0f초). finish_reason=%s, message 키=%s"
+                  % (dt, ch.get("finish_reason"), sorted(msg.keys())))
+            print("   토큰: 입력 %s / 출력 %s" %
+                  (u.get("prompt_tokens"), u.get("completion_tokens")))
+            if rsn:
+                print("   reasoning 길이 %d자, 앞부분: %s" % (len(rsn), rsn[:200].replace("\n", " ")))
+            time.sleep(3)
+        if text:
+            break
+
+    if not text:
+        sys.exit("여러 번 시도했으나 본문이 비어 있다. report.md 는 건드리지 않았다.\n"
+                 "  --reasoning high 로 낮추거나 --max-tokens 를 줄여 다시 시도할 것.")
+    args.reasoning = used
 
     ch = (data.get("choices") or [{}])[0]
-    msg = ch.get("message") or {}
-    text = (msg.get("content") or "").strip()
-    if not text:
-        sys.exit("빈 응답이다. finish_reason=%s" % ch.get("finish_reason"))
-
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text + "\n", encoding="utf-8")
