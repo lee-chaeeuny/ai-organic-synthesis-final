@@ -55,7 +55,7 @@ skill/synthesis-report/
 2. **경로 예측** AiZynthFinder를 실행해 `aizynth_route.json.gz`, `aizynth_routes_summary.csv`, `aizynth_reactions_forward.csv`를 저장한다. SynthEx도 실행해 `synthex_manifest.json`, `synthex_strategies.json`을 남긴다.
 3. **경로 채택** `08_organize.py --route <번호>`. 이 스크립트는 단계 순서를 세우고, 모든 반응물이 재고 전구체이거나 앞 단계 생성물인지, 마지막 생성물이 목표물인지 검증한다. 검증에 실패하면 이어지는 경로 번호를 알려주고 멈춘다. 같은 실행에서 `step_notes.md`(조성 수지 포함), `model_versions.json`, `failures.md`를 만든다.
 4. **이름 확인** `07_names.py`. 구조로 PubChem을 조회해 CID와 IUPAC 이름을 `names.json`에 남긴다. **이름을 새로 지어내지 않는다.** 한글 이름이 없는 화합물은 SMILES 그대로 쓴다.
-5. **반응 조건** Parrot을 실행해 `parrot_raw.csv`를 저장하고, 화합물명으로 옮긴 `parrot_top3_named.csv`를 만든다. ASKCOS를 실행했으면 `askcos_raw.json`도 저장한다.
+5. **반응 조건** Parrot을 실행해 `parrot_raw.csv`를 저장하고, 화합물명으로 옮긴 `parrot_top3_named.csv`를 만든다. ASKCOS context_recommender 컨테이너를 띄우고 `run_askcos.py`로 모든 반응을 보내 `askcos_raw.json`을 저장한 뒤, `10_askcos.py`로 `tables/askcos_top3.csv`와 `tables/conditions_model_compare.csv`를 만들고 `summary.json`의 `askcos` 항목을 채운다.
 6. **산출율** `05_yields_v3.py`(Yield-BERT)와 `06_drfp_rf.py`(DRFP + 랜덤 포레스트)를 실행한다. 두 스크립트는 아래 "산출율 적용 판정"을 함께 기록한다.
 7. **취합** `python skill/synthesis-report/scripts/collect_results.py --dir results/<이름>`. `names_missing`에 나온 화합물은 `names.json`에 이름을 추가한다.
 8. **그림** `make_figures.py`, `draw_routes_hq.py`로 `report/figures/`를 채운다.
@@ -89,10 +89,14 @@ skill/synthesis-report/
 - **해석 주의** 자동 실행이 끝까지 가지 않을 수 있다. 완료한 단계와 중단 지점을 `failures.md`와 보고서 6절에 쓴다. 템플릿 기반 탐색이 재고 물질로 보고 멈춘 중간체를 SynthEx가 한 단계 더 분해하는 경우가 있다. 두 모델의 결과가 다르면 어느 쪽이 맞다고 쓰지 말고 차이를 그대로 적는다.
 
 ## ASKCOS context_recommender
-- **입력** JSON `{"smiles": "<반응 SMILES>", "reagents": [], "n_conditions": 3}`
-- **실행** CPU Docker 이미지를 띄우고 `POST http://localhost:9901/api/v2/condition/FP`
-- **출력** 후보마다 `agents`, `temperature`(K), `score`
-- **해석 주의** 온도는 켈빈이다(°C = K − 273.15). `amt`는 단위가 정의되지 않아 쓰지 않는다. `score`는 시약 점수의 곱이며 수율이 아니다. Apple Silicon에서 Rosetta 2로 돌리면 AVX 명령어가 없어 TensorFlow 추론이 기동하지 않는다. 그 경우 실행하지 않았다고 쓰고, **반응 온도를 내는 모델이 없다는 사실**을 6절과 8절에 함께 적는다.
+- **환경** 내부의 TensorFlow 2.7.4가 AVX 명령어를 요구한다. 애플 실리콘에서는 Rosetta 2도 QEMU도 컨테이너에 AVX를 전달하지 않아 추론이 기동하지 않는다. **x86_64 리눅스에서 실행한다.** 이 프로젝트는 GitHub Codespaces에서 돌렸다. 컨테이너 안에서 `grep -c avx /proc/cpuinfo`가 0이면 그 환경에서는 되지 않는다.
+- **가중치 준비** 저장소를 받은 뒤 `bash scripts/download_trained_models.sh`를 먼저 돌린다. 기본 Dockerfile은 코드만 넣고 학습된 가중치는 넣지 않는다. 받지 않으면 `app/resources/models/context/v1/model.json`을 찾지 못해 요청이 HTTP 500으로 떨어진다.
+- **실행** `docker build -t askcos_ctx:cpu .` 로 만든 뒤 가중치 폴더를 연결해 컨테이너를 띄운다. `curl localhost:9901/health`가 `{"message":"Alive!"}`를 내면 준비된 것이다.
+- **입력** `POST http://localhost:9901/api/v1/condition`, 본문 `{"smiles": "<반응물>.<반응물>>><생성물>", "n_conditions": 3, "with_smiles": false, "return_scores": true}`
+- **출력** 후보마다 `agents`(성분과 역할 이름표), `temperature`, `score`
+- **해석 주의 — 온도 단위** `temperature`는 **섭씨**다. 켈빈으로 보고 273.15를 빼지 않는다. 이 프로젝트의 출력은 17.9에서 159.8 사이이고, 켈빈으로 읽으면 전부 영하 100도 아래가 되어 성립하지 않는다. 산화 반응이 상온 부근, 아미드 결합이 상온, 치환과 커플링이 100도 이상으로 나온 것과도 맞는다.
+- **해석 주의 — 역할 이름표** 응답의 `REAGENT`와 `SOLVENT` 이름표는 모델 출력 자리 순서에 붙은 것이고 화합물의 화학적 역할과 일치하지 않는다. 이 프로젝트의 9개 반응 전부에서 용매로 알려진 화합물(DMF, 다이클로로메탄, 톨루엔)이 `REAGENT` 칸에, 시약으로 알려진 화합물(HATU, DIPEA, 트라이메틸알루미늄)이 `SOLVENT` 칸에 나왔다. **이름표를 쓰지 말고 화합물 정체로 다시 분류한다.** `CATALYST`는 그대로 쓴다. `10_askcos.py`가 이 재분류와 이온 쌍 묶기(예: 메톡사이드 이온 + 소듐 이온 → 소듐메톡사이드)를 한다. 보고서는 `askcos_top3.csv`의 `solvent`·`reagent`·`catalyst` 열을 그대로 쓴다.
+- **해석 주의 — 그 밖** `agents`의 `REACTANT` 항목은 입력 문자열을 마침표로 쪼개 되돌린 것이어서 생성물이 섞여 들어온다. 조건 성분으로 쓰지 않는다. `score`는 후보 순위 점수이며 수율도 확률도 아니다. 성분이 모두 비어 있는 후보가 나온다. 그때는 "조건 지정 없음"으로 쓰고 빈칸을 추측으로 채우지 않는다.
 
 ## Parrot
 - **입력** 반응 SMILES를 한 줄씩 적은 텍스트 파일
@@ -155,6 +159,9 @@ skill/synthesis-report/
 19. 문헌·특허·실험 보고를 언급한 문장이 없다. 자료 밖 지식으로 경로나 조건을 정당화한 문장이 없다.
 20. 화합물 이름의 철자가 `names.json` 과 글자 단위로 같다.
 21. `check_text.py` 가 지적 0개를 보고한다. (URL 철자, 단위, 지침 문장, 자료 밖 근거를 기계로 확인한다)
+22. ASKCOS 온도를 섭씨로 썼다. 켈빈이라고 쓴 문장이나 273.15를 뺀 값이 없다.
+23. ASKCOS 성분의 역할을 `tables/askcos_top3.csv`의 `solvent`·`reagent`·`catalyst` 열 그대로 썼다. API 응답의 `REAGENT`·`SOLVENT` 이름표를 그대로 옮긴 문장이 없다.
+24. `tables/conditions_model_compare.csv`에서 두 모델 값이 모두 있는 반응은 5절에서 나란히 비교했다.
 
 # 중단 조건
 
@@ -164,6 +171,7 @@ skill/synthesis-report/
 - `raw/route_reactions.json`의 마지막 단계 생성물이 `input.json`의 SMILES와 다르다
 - `yieldbert_route_results.json`에 `held_out_in_domain_controls`가 없다 (모델이 작동하는지 확인하지 않은 상태다)
 - Yield-BERT 대조군의 MAE가 15 %p를 넘는다 (모델을 잘못 불러온 신호다)
+- `tables/askcos_top3.csv`가 없거나, 행 수가 (반응 수 × 3)과 다르다
 - 보고서가 20쪽을 넘는다
 
 # 보고서 구성
@@ -176,7 +184,7 @@ skill/synthesis-report/
 | 2. 대상 물질 선정 | `target_selection.md`와 구조에 근거한 선정 이유 | |
 | 3. 방법 | 모델 여섯과 실행 여부, 입력·출력 형식 | |
 | 4. 합성 경로 예측 결과 | 탐색 통계 / 고유 반응 전체 / 같은 결합에 대한 서로 다른 활성화 전략 / 개별 반응식 / **SynthEx 전략과 경로, 두 모델의 접근 차이** | 그림: 경로 트리·반응식, 표: `route_steps.csv` `route_alternatives.csv` `all_reactions.csv` |
-| 5. 합성 조건 예측 결과 | 반응마다 상위 3개 후보와 화학적 검토. `review_flags`에 걸린 후보는 반드시 표시 | 표: `all_conditions_top3.csv` |
+| 5. 합성 조건 예측 결과 | 반응마다 **두 모델의** 상위 3개 후보와 화학적 검토. 두 모델이 같은 성분을 제시한 반응을 짚는다. `review_flags`에 걸린 후보는 반드시 표시. ASKCOS 온도는 섭씨로 쓴다 | 표: `all_conditions_top3.csv` `askcos_top3.csv` `conditions_model_compare.csv` |
 | 6. 산출율 예측 결과 | 두 모델의 원시 출력, 적용 판정과 이유, 보고 수율, 대조군 검증. **전체 9건의 원시 출력(`all_reactions.csv`)이 어느 범위에 분포하는지 실제 값으로 쓴다** | 표: `yields.csv` `model_checks.csv` |
 | 7. 종합 및 고찰 | 채택 경로의 단계별 조건과 수율을 모아 정리하고 채택 기준을 쓴다 | 표 |
 | 8. AI 모델의 성능 및 한계점 | 아래 일곱 가지를 **각각 소제목으로 나누어** 쓴다. 표 한 개로 묶지 않는다 | 표 |
@@ -190,8 +198,8 @@ skill/synthesis-report/
 2. 재고 의존성 — 재고 목록이 탐색 결과를 어떻게 제한했는지
 3. 적용 범위 이탈 — 9건의 원시 출력이 어느 구간에 몰렸는지, 대조군과 어떻게 달랐는지
 4. 모델 간 불일치 — 두 경로 모델이 무엇을 다르게 냈는지
-5. 조건 예측의 한계 — 온도가 없는 점, 필수 촉매 누락, 성분끼리 반응하는 후보
-6. 미수행 모델 — 어디까지 갔고 왜 멈췄는지
+5. 조건 예측의 한계 — API가 붙인 역할 이름표가 화학적 역할과 어긋나는 점, Parrot이 온도를 내지 않는 점, 필수 촉매 누락, 성분끼리 반응하는 후보, 두 모델이 서로 다른 조건을 제시한 반응
+6. 실행 환경의 제약 — 어느 모델이 어떤 하드웨어 제약에 걸렸고 어떻게 우회했는지. 우회하지 못한 것이 있으면 어디까지 갔고 왜 멈췄는지
 7. 점수의 해석 — 각 점수가 무엇이고 무엇이 아닌지
 
 절 번호는 1에서 9까지 한 자리 정수만 쓴다. **하위 제목에는 번호를 붙이지 않는다** (`### 탐색 통계`로 쓰고 `### 4.1 탐색 통계`로 쓰지 않는다). 소수점 번호는 검산기가 수치로 읽어 근거 없는 값으로 잡는다.
