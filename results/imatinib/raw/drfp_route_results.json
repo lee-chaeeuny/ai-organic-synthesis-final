@@ -1,0 +1,140 @@
+{
+  "model": "DRFP + RandomForestRegressor",
+  "repository": "https://github.com/reymond-group/drfp",
+  "fingerprint": "DRFP 2048 bit, radius 3, rings 포함",
+  "regressor": "sklearn RandomForestRegressor(n_estimators=1000)",
+  "training_data": "AstraZeneca ELN (drfp 저장소 data/az)",
+  "condition_source": "Parrot top-1 (ASKCOS 미수행)",
+  "route_step_results": [
+    {
+      "unique_step_id": "rxn000",
+      "reaction_class": "SNAr (염소 이탈기)",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "Clc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N.CN(C)C=O.CCN(C(C)C)C(C)C>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "raw_model_output_percent": 33.29,
+      "tree_prediction_standard_deviation_percentage_points": 28.79
+    },
+    {
+      "unique_step_id": "rxn001",
+      "reaction_class": "아미드 결합 형성",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "Cc1ccc(N)cc1N.COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccccc1.C[Al](C)C>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "raw_model_output_percent": 27.44,
+      "tree_prediction_standard_deviation_percentage_points": 29.72
+    },
+    {
+      "unique_step_id": "rxn002",
+      "reaction_class": "아미드 결합 형성",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "Cc1ccc(N)cc1N.CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.CN(C)C=O.CCN(C(C)C)C(C)C.CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "raw_model_output_percent": 28.95,
+      "tree_prediction_standard_deviation_percentage_points": 31.63
+    },
+    {
+      "unique_step_id": "rxn003",
+      "reaction_class": "SNAr (설폭사이드 이탈기)",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "CS(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N.CC(C)O.Cc1ccc(S(=O)(=O)O)cc1.O>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "raw_model_output_percent": 28.21,
+      "tree_prediction_standard_deviation_percentage_points": 29.34
+    },
+    {
+      "unique_step_id": "rxn004",
+      "reaction_class": "싸이오에터 산화 (mCPBA)",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "O=C(OO)c1cccc(Cl)c1.CSc1nccc(-c2cccnc2)n1.ClCCl>>CS(=O)c1nccc(-c2cccnc2)n1",
+      "raw_model_output_percent": 30.77,
+      "tree_prediction_standard_deviation_percentage_points": 29.86
+    },
+    {
+      "unique_step_id": "rxn005",
+      "reaction_class": "SNAr (설폰 이탈기)",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "CS(=O)(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N.CC(C)O>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "raw_model_output_percent": 31.74,
+      "tree_prediction_standard_deviation_percentage_points": 29.16
+    },
+    {
+      "unique_step_id": "rxn006",
+      "reaction_class": "Buchwald-Hartwig 아민화",
+      "reaction_class_in_training_domain": true,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [],
+      "applicable_as_yield_prediction": true,
+      "applicability_reason": "반응 유형과 입력 구성이 모두 학습 범위와 같다.",
+      "reaction_smiles_condition_augmented": "Nc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br.C1COCCO1.CC1(C)c2cccc(P(c3ccccc3)c3ccccc3)c2Oc2c(P(c3ccccc3)c3ccccc3)cccc21.O=C([O-])[O-].[Cs+].[Cs+]>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "raw_model_output_percent": 31.26,
+      "tree_prediction_standard_deviation_percentage_points": 27.56
+    },
+    {
+      "unique_step_id": "rxn007",
+      "reaction_class": "아미드 결합 형성",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "Cc1ccc(N)cc1Br.COC(=O)c1ccc(CN2CCN(C)CC2)cc1.Cc1ccccc1.C[Al](C)C>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "raw_model_output_percent": 26.92,
+      "tree_prediction_standard_deviation_percentage_points": 30.1
+    },
+    {
+      "unique_step_id": "rxn008",
+      "reaction_class": "아미드 결합 형성",
+      "reaction_class_in_training_domain": false,
+      "input_includes_condition_components": true,
+      "missing_training_input_components": [
+        "학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+      ],
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖",
+      "reaction_smiles_condition_augmented": "Cc1ccc(N)cc1Br.CN1CCN(Cc2ccc(C(=O)O)cc2)CC1.O=S(Cl)Cl.CCN(CC)CC>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "raw_model_output_percent": 31.2,
+      "tree_prediction_standard_deviation_percentage_points": 32.2
+    }
+  ],
+  "route_ranking_permitted": false,
+  "notes": [
+    "DRFP 는 지문이며 수율은 회귀 모델이 낸다.",
+    "단계 수율을 곱한 전체 수율이나 수율에 따른 경로 순위를 만들지 않는다."
+  ],
+  "elapsed_sec": 5.5
+}

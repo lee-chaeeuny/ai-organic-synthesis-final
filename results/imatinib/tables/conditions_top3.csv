@@ -1,0 +1,7 @@
+﻿forward_step,id,model,rank,components,score,review_flags
+1,rxn001,Parrot,1,"용매1: 톨루엔, 시약1: 트라이메틸알루미늄(AlMe3)",-0.868,
+1,rxn001,Parrot,2,용매1: 메탄올,-3.003,
+1,rxn001,Parrot,3,"용매1: 메탄올, 시약1: 소듐메톡사이드",-3.382,
+2,rxn000,Parrot,1,"용매1: DMF, 시약1: DIPEA",-2.691,
+2,rxn000,Parrot,2,"용매1: 1,4-다이옥산, 시약1: p-TsOH, 시약2: 물",-3.071,
+2,rxn000,Parrot,3,"용매1: THF, 시약1: 수소화나트륨(NaH)",-3.628,

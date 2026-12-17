@@ -1,0 +1,635 @@
+{
+  "source": "구조(SMILES)로 PubChem PUG REST 조회. 한글 이름은 수동 확인본.",
+  "retrieved_at": "2026-12-17 15:13:12",
+  "compounds": {
+    "C(=NC1CCCCC1)=NC1CCCCC1": {
+      "ko": "N,N'-다이사이클로헥실카보다이이미드 (DCC)",
+      "pubchem": {
+        "cid": 10868,
+        "iupac_name": "N,N'-dicyclohexylmethanediimine",
+        "formula": "C13H22N2",
+        "title": "Dicyclohexylcarbodiimide"
+      },
+      "role": "condition"
+    },
+    "C1CCOC1": {
+      "ko": "테트라하이드로퓨란 (THF)",
+      "pubchem": {
+        "cid": 8028,
+        "iupac_name": "oxolane",
+        "formula": "C4H8O",
+        "title": "Tetrahydrofuran"
+      },
+      "role": "condition"
+    },
+    "C1COCCO1": {
+      "ko": "1,4-다이옥산",
+      "pubchem": {
+        "cid": 31275,
+        "iupac_name": "1,4-dioxane",
+        "formula": "C4H8O2",
+        "title": "1,4-Dioxane"
+      },
+      "role": "condition"
+    },
+    "CC(=O)[O-].[K+]": {
+      "ko": "아세트산칼륨",
+      "pubchem": {
+        "cid": 517044,
+        "iupac_name": "potassium acetate",
+        "formula": "C2H3KO2",
+        "title": "Potassium Acetate"
+      },
+      "role": "condition"
+    },
+    "CC(C)O": {
+      "ko": "아이소프로판올",
+      "pubchem": {
+        "cid": 3776,
+        "iupac_name": "propan-2-ol",
+        "formula": "C3H8O",
+        "title": "Isopropanol"
+      },
+      "role": "condition"
+    },
+    "CC(C)[Mg]Cl": {
+      "ko": "아이소프로필마그네슘클로라이드",
+      "pubchem": {
+        "cid": 101955,
+        "iupac_name": "magnesium;propane;chloride",
+        "formula": "C3H7ClMg",
+        "title": "Chloroisopropylmagnesium"
+      },
+      "role": "condition"
+    },
+    "CC1(C)c2cccc(P(c3ccccc3)c3ccccc3)c2Oc2c(P(c3ccccc3)c3ccccc3)cccc21": {
+      "ko": "Xantphos",
+      "pubchem": {
+        "cid": 636044,
+        "iupac_name": "(5-diphenylphosphanyl-9,9-dimethylxanthen-4-yl)-diphenylphosphane",
+        "formula": "C39H32OP2",
+        "title": "1,1'-(9,9-Dimethyl-9H-xanthene-4,5-diyl)bis(1,1-diphenylphosphine)"
+      },
+      "role": "condition"
+    },
+    "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1": {
+      "ko": "이매티닙",
+      "pubchem": {
+        "cid": 5291,
+        "iupac_name": "4-[(4-methylpiperazin-1-yl)methyl]-N-[4-methyl-3-[(4-pyridin-3-ylpyrimidin-2-yl)amino]phenyl]benzamide",
+        "formula": "C29H31N7O",
+        "title": "Imatinib"
+      },
+      "role": "route"
+    },
+    "CCCCO": {
+      "ko": "1-뷰탄올",
+      "pubchem": {
+        "cid": 263,
+        "iupac_name": "butan-1-ol",
+        "formula": "C4H10O",
+        "title": "1-Butanol"
+      },
+      "role": "condition"
+    },
+    "CCN(C(C)C)C(C)C": {
+      "ko": "DIPEA",
+      "pubchem": {
+        "cid": 81531,
+        "iupac_name": "N-ethyl-N-propan-2-ylpropan-2-amine",
+        "formula": "C8H19N",
+        "title": "Diisopropylethylamine"
+      },
+      "role": "condition"
+    },
+    "CCN(CC)CC": {
+      "ko": "트라이에틸아민",
+      "pubchem": {
+        "cid": 8471,
+        "iupac_name": "N,N-diethylethanamine",
+        "formula": "C6H15N",
+        "title": "Triethylamine"
+      },
+      "role": "condition"
+    },
+    "CCN=C=NCCCN(C)C": {
+      "ko": "1-에틸-3-(3-다이메틸아미노프로필)카보다이이미드 (EDC)",
+      "pubchem": {
+        "cid": 15908,
+        "iupac_name": "3-(ethyliminomethylideneamino)-N,N-dimethylpropan-1-amine",
+        "formula": "C8H17N3",
+        "title": "1-Ethyl-3-(3'-dimethylaminopropyl)carbodiimide"
+      },
+      "role": "condition"
+    },
+    "CCOC(=O)Cl": {
+      "ko": "에틸 클로로포메이트",
+      "pubchem": {
+        "cid": 10928,
+        "iupac_name": "ethyl carbonochloridate",
+        "formula": "C3H5ClO2",
+        "title": "Ethyl chloroformate"
+      },
+      "role": "condition"
+    },
+    "CCOC(C)=O": {
+      "ko": "에틸 아세테이트",
+      "pubchem": {
+        "cid": 8857,
+        "iupac_name": "ethyl acetate",
+        "formula": "C4H8O2",
+        "title": "Ethyl Acetate"
+      },
+      "role": "condition"
+    },
+    "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F": {
+      "ko": "HATU",
+      "pubchem": {
+        "cid": 9886157,
+        "iupac_name": "[dimethylamino(triazolo[4,5-b]pyridin-3-yloxy)methylidene]-dimethylazanium hexafluorophosphate",
+        "formula": "C10H15F6N6OP",
+        "title": "Methanaminium, N-((dimethylamino)(3H-1,2,3-triazolo(4,5-b)pyridin-3-yloxy)methylene)-N-methyl-, hexafluorophosphate(1-) (1:1)"
+      },
+      "role": "condition"
+    },
+    "CN(C)C=O": {
+      "ko": "DMF",
+      "pubchem": {
+        "cid": 6228,
+        "iupac_name": "N,N-dimethylformamide",
+        "formula": "C3H7NO",
+        "title": "Dimethylformamide"
+      },
+      "role": "condition"
+    },
+    "CN(C)c1ccncc1": {
+      "ko": "4-(다이메틸아미노)피리딘 (DMAP)",
+      "pubchem": {
+        "cid": 14284,
+        "iupac_name": "N,N-dimethylpyridin-4-amine",
+        "formula": "C7H10N2",
+        "title": "4-(Dimethylamino)pyridine"
+      },
+      "role": "condition"
+    },
+    "CN1CCN(Cc2ccc(C(=O)O)cc2)CC1": {
+      "ko": "4-[(4-메틸피페라진-1-일)메틸]벤조산",
+      "pubchem": {
+        "cid": 4769782,
+        "iupac_name": "4-[(4-methylpiperazin-1-yl)methyl]benzoic acid",
+        "formula": "C13H18N2O2",
+        "title": "4-(4-Methyl-1-piperazinylmethyl)benzoic acid"
+      },
+      "role": "route"
+    },
+    "CO": {
+      "ko": "메탄올",
+      "pubchem": {
+        "cid": 887,
+        "iupac_name": "methanol",
+        "formula": "CH4O",
+        "title": "Methanol"
+      },
+      "role": "condition"
+    },
+    "COC(=O)c1ccc(CN2CCN(C)CC2)cc1": {
+      "ko": "메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트",
+      "pubchem": {
+        "cid": 782222,
+        "iupac_name": "methyl 4-[(4-methylpiperazin-1-yl)methyl]benzoate",
+        "formula": "C14H20N2O2",
+        "title": "Methyl 4-((4-methylpiperazin-1-yl)methyl)benzoate"
+      },
+      "role": "route"
+    },
+    "COCCO": {
+      "ko": "2-메톡시에탄올",
+      "pubchem": {
+        "cid": 8019,
+        "iupac_name": "2-methoxyethanol",
+        "formula": "C3H8O2",
+        "title": "2-Methoxyethanol"
+      },
+      "role": "condition"
+    },
+    "COCCOC": {
+      "ko": "1,2-다이메톡시에탄 (DME)",
+      "pubchem": {
+        "cid": 8071,
+        "iupac_name": "1,2-dimethoxyethane",
+        "formula": "C4H10O2",
+        "title": "1,2-Dimethoxyethane"
+      },
+      "role": "condition"
+    },
+    "COc1cccc(OC)c1-c1ccccc1P(C1CCCCC1)C1CCCCC1": {
+      "ko": "SPhos",
+      "pubchem": {
+        "cid": 11269872,
+        "iupac_name": "dicyclohexyl-[2-(2,6-dimethoxyphenyl)phenyl]phosphane",
+        "formula": "C26H35O2P",
+        "title": "2-Dicyclohexylphosphino-2',6'-dimethoxybiphenyl"
+      },
+      "role": "condition"
+    },
+    "COc1ccccc1": {
+      "ko": "아니솔",
+      "pubchem": {
+        "cid": 7519,
+        "iupac_name": "anisole",
+        "formula": "C7H8O",
+        "title": "Anisole"
+      },
+      "role": "condition"
+    },
+    "CS(=O)(=O)c1nccc(-c2cccnc2)n1": {
+      "ko": "2-(메틸설포닐)-4-(피리딘-3-일)피리미딘",
+      "pubchem": {
+        "cid": 46909855,
+        "iupac_name": "2-methylsulfonyl-4-pyridin-3-ylpyrimidine",
+        "formula": "C10H9N3O2S",
+        "title": "2-(Methylsulfonyl)-4-(pyridin-3-yl)pyrimidine"
+      },
+      "role": "route"
+    },
+    "CS(=O)c1nccc(-c2cccnc2)n1": {
+      "ko": "2-(메틸설피닐)-4-(피리딘-3-일)피리미딘",
+      "pubchem": {
+        "cid": 177992550,
+        "iupac_name": "2-methylsulfinyl-4-pyridin-3-ylpyrimidine",
+        "formula": "C10H9N3OS",
+        "title": "2-Methylsulfinyl-4-pyridin-3-ylpyrimidine"
+      },
+      "role": "route"
+    },
+    "CSc1nccc(-c2cccnc2)n1": {
+      "ko": "2-(메틸설파닐)-4-(피리딘-3-일)피리미딘",
+      "pubchem": {
+        "cid": 2824288,
+        "iupac_name": "2-methylsulfanyl-4-pyridin-3-ylpyrimidine",
+        "formula": "C10H9N3S",
+        "title": "2-(Methylthio)-4-(pyridin-3-yl)pyrimidine"
+      },
+      "role": "route"
+    },
+    "C[Al](C)C": {
+      "ko": "트라이메틸알루미늄(AlMe3)",
+      "pubchem": {
+        "cid": 16682925,
+        "iupac_name": "trimethylalumane",
+        "formula": "C3H9Al",
+        "title": "Trimethylaluminum"
+      },
+      "role": "condition"
+    },
+    "C[O-].[Na+]": {
+      "ko": "소듐메톡사이드",
+      "pubchem": {
+        "cid": 10942334,
+        "iupac_name": "sodium methanolate",
+        "formula": "CH3NaO",
+        "title": "Sodium Methoxide"
+      },
+      "role": "condition"
+    },
+    "C[Si](C)(C)[N-][Si](C)(C)C.[Li+]": {
+      "ko": "리튬 비스(트라이메틸실릴)아마이드 (LiHMDS)",
+      "pubchem": {
+        "cid": 2733832,
+        "iupac_name": "lithium bis(trimethylsilyl)azanide",
+        "formula": "C6H18LiNSi2",
+        "title": "Lithium hexamethyldisilazane"
+      },
+      "role": "condition"
+    },
+    "C[Si](C)(C)[N-][Si](C)(C)C.[Na+]": {
+      "ko": "소듐 비스(트라이메틸실릴)아마이드 (NaHMDS)",
+      "pubchem": {
+        "cid": 2724254,
+        "iupac_name": "sodium bis(trimethylsilyl)azanide",
+        "formula": "C6H18NNaSi2",
+        "title": "Sodium bis(trimethylsilyl)amide"
+      },
+      "role": "condition"
+    },
+    "Cc1ccc(N)cc1Br": {
+      "ko": "3-브로모-4-메틸아닐린",
+      "pubchem": {
+        "cid": 82187,
+        "iupac_name": "3-bromo-4-methylaniline",
+        "formula": "C7H8BrN",
+        "title": "Benzenamine, 3-bromo-4-methyl-"
+      },
+      "role": "route"
+    },
+    "Cc1ccc(N)cc1N": {
+      "ko": "4-메틸벤젠-1,3-다이아민",
+      "pubchem": {
+        "cid": 7261,
+        "iupac_name": "4-methylbenzene-1,3-diamine",
+        "formula": "C7H10N2",
+        "title": "2,4-Diaminotoluene"
+      },
+      "role": "route"
+    },
+    "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br": {
+      "ko": "N-(3-브로모-4-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+      "pubchem": {
+        "cid": 10309714,
+        "iupac_name": "N-(3-bromo-4-methylphenyl)-4-[(4-methylpiperazin-1-yl)methyl]benzamide",
+        "formula": "C20H24BrN3O",
+        "title": "N-(3-bromo-4-methyl-phenyl)4-(4-methyl-piperazin-1-ylmethyl)-benzamide"
+      },
+      "role": "route"
+    },
+    "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N": {
+      "ko": "N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+      "pubchem": {
+        "cid": 11702833,
+        "iupac_name": "N-(3-amino-4-methylphenyl)-4-[(4-methylpiperazin-1-yl)methyl]benzamide",
+        "formula": "C20H26N4O",
+        "title": "N-(4-Methyl-3-aminophenyl)-4-(4-methylpiperazinomethyl)benzamide"
+      },
+      "role": "route"
+    },
+    "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1": {
+      "ko": "이매티닙",
+      "pubchem": {
+        "cid": 5291,
+        "iupac_name": "4-[(4-methylpiperazin-1-yl)methyl]-N-[4-methyl-3-[(4-pyridin-3-ylpyrimidin-2-yl)amino]phenyl]benzamide",
+        "formula": "C29H31N7O",
+        "title": "Imatinib"
+      },
+      "role": "route"
+    },
+    "Cc1ccc(S(=O)(=O)O)cc1": {
+      "ko": "p-TsOH",
+      "pubchem": {
+        "cid": 6101,
+        "iupac_name": "4-methylbenzenesulfonic acid",
+        "formula": "C7H8O3S",
+        "title": "p-Toluenesulfonic acid"
+      },
+      "role": "condition"
+    },
+    "Cc1ccccc1": {
+      "ko": "톨루엔",
+      "pubchem": {
+        "cid": 1140,
+        "iupac_name": "toluene",
+        "formula": "C7H8",
+        "title": "Toluene"
+      },
+      "role": "condition"
+    },
+    "Cl": {
+      "ko": "염화수소 (염산)",
+      "pubchem": {
+        "cid": 313,
+        "iupac_name": "chlorane",
+        "formula": "ClH",
+        "title": "Hydrochloric Acid"
+      },
+      "role": "condition"
+    },
+    "ClC(Cl)Cl": {
+      "ko": "클로로포름",
+      "pubchem": {
+        "cid": 6212,
+        "iupac_name": "chloroform",
+        "formula": "CHCl3",
+        "title": "Chloroform"
+      },
+      "role": "condition"
+    },
+    "ClCCCl": {
+      "ko": "1,2-다이클로로에탄",
+      "pubchem": {
+        "cid": 11,
+        "iupac_name": "1,2-dichloroethane",
+        "formula": "C2H4Cl2",
+        "title": "1,2-Dichloroethane"
+      },
+      "role": "condition"
+    },
+    "ClCCl": {
+      "ko": "다이클로로메탄",
+      "pubchem": {
+        "cid": 6344,
+        "iupac_name": "dichloromethane",
+        "formula": "CH2Cl2",
+        "title": "Dichloromethane"
+      },
+      "role": "condition"
+    },
+    "Clc1nccc(-c2cccnc2)n1": {
+      "ko": "2-클로로-4-(피리딘-3-일)피리미딘",
+      "pubchem": {
+        "cid": 11805543,
+        "iupac_name": "2-chloro-4-pyridin-3-ylpyrimidine",
+        "formula": "C9H6ClN3",
+        "title": "2-Chloro-4-(pyridin-3-yl)pyrimidine"
+      },
+      "role": "route"
+    },
+    "Nc1nccc(-c2cccnc2)n1": {
+      "ko": "4-(피리딘-3-일)피리미딘-2-아민",
+      "pubchem": {
+        "cid": 12450582,
+        "iupac_name": "4-pyridin-3-ylpyrimidin-2-amine",
+        "formula": "C9H8N4",
+        "title": "4-(Pyridin-3-yl)pyrimidin-2-amine"
+      },
+      "role": "route"
+    },
+    "O": {
+      "ko": "물",
+      "pubchem": {
+        "cid": 962,
+        "iupac_name": "oxidane",
+        "formula": "H2O",
+        "title": "Water"
+      },
+      "role": "condition"
+    },
+    "O=C(Cl)C(=O)Cl": {
+      "ko": "옥살릴 클로라이드",
+      "pubchem": {
+        "cid": 65578,
+        "iupac_name": "oxalyl dichloride",
+        "formula": "C2Cl2O2",
+        "title": "Oxalyl chloride"
+      },
+      "role": "condition"
+    },
+    "O=C(O)C(F)(F)F": {
+      "ko": "트라이플루오로아세트산 (TFA)",
+      "pubchem": {
+        "cid": 6422,
+        "iupac_name": "2,2,2-trifluoroacetic acid",
+        "formula": "C2HF3O2",
+        "title": "Trifluoroacetic acid"
+      },
+      "role": "condition"
+    },
+    "O=C(OO)c1cccc(Cl)c1": {
+      "ko": "3-클로로과벤조산 (mCPBA)",
+      "pubchem": {
+        "cid": 70297,
+        "iupac_name": "3-chlorobenzenecarboperoxoic acid",
+        "formula": "C7H5ClO3",
+        "title": "m-Chloroperbenzoic acid"
+      },
+      "role": "route"
+    },
+    "O=C([O-])O.[Na+]": {
+      "ko": "탄산수소나트륨",
+      "pubchem": {
+        "cid": 516892,
+        "iupac_name": "sodium hydrogen carbonate",
+        "formula": "CHNaO3",
+        "title": "Sodium Bicarbonate"
+      },
+      "role": "condition"
+    },
+    "O=C([O-])[O-].[Cs+].[Cs+]": {
+      "ko": "탄산세슘",
+      "pubchem": {
+        "cid": 10796,
+        "iupac_name": "dicesium;carbonate",
+        "formula": "CCs2O3",
+        "title": "Cesium carbonate"
+      },
+      "role": "condition"
+    },
+    "O=C([O-])[O-].[K+].[K+]": {
+      "ko": "탄산칼륨",
+      "pubchem": {
+        "cid": 11430,
+        "iupac_name": "dipotassium;carbonate",
+        "formula": "CK2O3",
+        "title": "Potassium Carbonate"
+      },
+      "role": "condition"
+    },
+    "O=C([O-])[O-].[Na+].[Na+]": {
+      "ko": "탄산나트륨",
+      "pubchem": {
+        "cid": 10340,
+        "iupac_name": "disodium;carbonate",
+        "formula": "CNa2O3",
+        "title": "Sodium Carbonate"
+      },
+      "role": "condition"
+    },
+    "O=C(n1ccnc1)n1ccnc1": {
+      "ko": "1,1'-카보닐다이이미다졸 (CDI)",
+      "pubchem": {
+        "cid": 68263,
+        "iupac_name": "di(imidazol-1-yl)methanone",
+        "formula": "C7H6N4O",
+        "title": "1,1'-Carbonyldiimidazole"
+      },
+      "role": "condition"
+    },
+    "O=P([O-])([O-])[O-].[K+].[K+].[K+]": {
+      "ko": "인산칼륨",
+      "pubchem": {
+        "cid": 62657,
+        "iupac_name": "tripotassium;phosphate",
+        "formula": "K3O4P",
+        "title": "Potassium Phosphate, Tribasic"
+      },
+      "role": "condition"
+    },
+    "O=S(Cl)Cl": {
+      "ko": "염화티오닐(SOCl2)",
+      "pubchem": {
+        "cid": 24386,
+        "iupac_name": "thionyl dichloride",
+        "formula": "Cl2OS",
+        "title": "Thionyl Chloride"
+      },
+      "role": "condition"
+    },
+    "O=S([O-])([O-])=S.[Na+].[Na+]": {
+      "ko": "티오황산나트륨",
+      "pubchem": {
+        "cid": 24477,
+        "iupac_name": "disodium;dioxido-oxo-sulfanylidene-lambda6-sulfane",
+        "formula": "Na2O3S2",
+        "title": "Sodium Thiosulfate"
+      },
+      "role": "condition"
+    },
+    "O=S([O-])[O-].[Na+].[Na+]": {
+      "ko": "아황산나트륨",
+      "pubchem": {
+        "cid": 24437,
+        "iupac_name": "disodium;sulfite",
+        "formula": "Na2O3S",
+        "title": "Sodium Sulfite"
+      },
+      "role": "condition"
+    },
+    "[Cl-].[NH4+]": {
+      "ko": "염화암모늄",
+      "pubchem": {
+        "cid": 25517,
+        "iupac_name": "azanium chloride",
+        "formula": "ClH4N",
+        "title": "Ammonium Chloride"
+      },
+      "role": "condition"
+    },
+    "[H-].[Na+]": {
+      "ko": "수소화나트륨 (NaH)",
+      "pubchem": {
+        "cid": 24758,
+        "iupac_name": "sodium hydride",
+        "formula": "HNa",
+        "title": "Sodium hydride"
+      },
+      "role": "condition"
+    },
+    "[Na+].[OH-]": {
+      "ko": "수산화나트륨",
+      "pubchem": {
+        "cid": 14798,
+        "iupac_name": "sodium hydroxide",
+        "formula": "HNaO",
+        "title": "Sodium Hydroxide"
+      },
+      "role": "condition"
+    },
+    "[Na]": {
+      "ko": "소듐 (금속)",
+      "pubchem": {
+        "cid": 5360545,
+        "iupac_name": "sodium",
+        "formula": "Na",
+        "title": "Sodium"
+      },
+      "role": "condition"
+    },
+    "c1ccc([P](c2ccccc2)(c2ccccc2)[Pd]([P](c2ccccc2)(c2ccccc2)c2ccccc2)([P](c2ccccc2)(c2ccccc2)c2ccccc2)[P](c2ccccc2)(c2ccccc2)c2ccccc2)cc1": {
+      "ko": "테트라키스(트라이페닐포스핀)팔라듐(0)",
+      "pubchem": {
+        "cid": 11980388,
+        "iupac_name": "palladium;tetrakis(triphenylphosphanium)",
+        "formula": "C72H64P4Pd+4",
+        "title": "Tetrakis"
+      },
+      "role": "condition"
+    }
+  },
+  "reaction_classes": {
+    "SNAr (염소 이탈기)": "방향족 친핵성 치환 (염소 이탈기)",
+    "SNAr (설폭사이드 이탈기)": "방향족 친핵성 치환 (설폭사이드 이탈기)",
+    "SNAr (설폰 이탈기)": "방향족 친핵성 치환 (설폰 이탈기)",
+    "아미드 결합 형성": "아미드 결합 형성",
+    "싸이오에터 산화 (mCPBA)": "싸이오에터 산화",
+    "Buchwald-Hartwig 아민화": "Buchwald-Hartwig 아민화"
+  },
+  "missing_korean_name": []
+}

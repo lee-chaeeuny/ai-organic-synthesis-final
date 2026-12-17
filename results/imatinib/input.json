@@ -1,0 +1,6 @@
+{
+  "name": "imatinib",
+  "name_ko": "이매티닙",
+  "smiles": "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1",
+  "selection_note_file": "target_selection.md"
+}

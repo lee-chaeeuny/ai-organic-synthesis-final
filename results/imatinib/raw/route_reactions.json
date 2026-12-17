@@ -1,0 +1,30 @@
+[
+  {
+    "forward_step": 1,
+    "unique_reaction_id": "rxn001",
+    "forward_reaction_smiles": "Cc1ccc(N)cc1N.COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+    "reactants": [
+      "Cc1ccc(N)cc1N",
+      "COC(=O)c1ccc(CN2CCN(C)CC2)cc1"
+    ],
+    "product": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+    "policy_probability": 0.6082000136,
+    "product_formula": "C20H26N4O",
+    "atoms_lost_from_reactants": "C1H4O1",
+    "atom_balance_ok": true
+  },
+  {
+    "forward_step": 2,
+    "unique_reaction_id": "rxn000",
+    "forward_reaction_smiles": "Clc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "reactants": [
+      "Clc1nccc(-c2cccnc2)n1",
+      "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N"
+    ],
+    "product": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "policy_probability": 0.0006000000000000001,
+    "product_formula": "C29H31N7O",
+    "atoms_lost_from_reactants": "Cl1H1",
+    "atom_balance_ok": true
+  }
+]

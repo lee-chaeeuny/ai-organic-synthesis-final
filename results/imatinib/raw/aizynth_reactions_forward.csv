@@ -1,0 +1,10 @@
+rxn_id,reaction_smiles,reactants,product,n_reactants,policy_probability,route_id
+rxn000,Clc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,Clc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,2,0.0006000000000000001,0
+rxn001,Cc1ccc(N)cc1N.COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N,Cc1ccc(N)cc1N.COC(=O)c1ccc(CN2CCN(C)CC2)cc1,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N,2,0.6082000136,0
+rxn002,Cc1ccc(N)cc1N.CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N,Cc1ccc(N)cc1N.CN1CCN(Cc2ccc(C(=O)O)cc2)CC1,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N,2,0.09960000220000001,1
+rxn003,CS(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,CS(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,2,0.0004,2
+rxn004,O=C(OO)c1cccc(Cl)c1.CSc1nccc(-c2cccnc2)n1>>CS(=O)c1nccc(-c2cccnc2)n1,O=C(OO)c1cccc(Cl)c1.CSc1nccc(-c2cccnc2)n1,CS(=O)c1nccc(-c2cccnc2)n1,2,0.8870000243,2
+rxn005,CS(=O)(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,CS(=O)(=O)c1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,2,0.0002,4
+rxn006,Nc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,Nc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,2,0.0001,6
+rxn007,Cc1ccc(N)cc1Br.COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br,Cc1ccc(N)cc1Br.COC(=O)c1ccc(CN2CCN(C)CC2)cc1,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br,2,0.7951999903,6
+rxn008,Cc1ccc(N)cc1Br.CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br,Cc1ccc(N)cc1Br.CN1CCN(Cc2ccc(C(=O)O)cc2)CC1,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br,2,0.0778999999,7

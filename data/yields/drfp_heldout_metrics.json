@@ -1,0 +1,14 @@
+{
+  "dataset": "AstraZeneca ELN (drfp 저장소 data/az)",
+  "repository": "https://github.com/reymond-group/drfp",
+  "fingerprint": "DRFP 2048 bit, radius 3, rings 포함",
+  "train_plus_validation_samples": 577,
+  "test_samples": 225,
+  "fingerprint_dimensions": 2048,
+  "random_forest_trees": 1000,
+  "drfp_random_forest_mae_percentage_points": 20.82,
+  "drfp_random_forest_r2": 0.2348,
+  "mean_baseline_mae_percentage_points": 25.59,
+  "random_state": 20261217,
+  "split_index": 0
+}
