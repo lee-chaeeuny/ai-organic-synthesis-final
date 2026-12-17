@@ -1,0 +1,829 @@
+{
+ "rxn000": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "Clc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "C1COCCO1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 119.24402618408203,
+    "score": 0.10090748220682144
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Clc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 148.9986114501953,
+    "score": 0.07931459695100784
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Clc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "c1ccncc1",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 126.69017028808594,
+    "score": 0.057058896869421005
+   }
+  ]
+ },
+ "rxn001": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CO",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "C[O-]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "[Na+]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 50.766117095947266,
+    "score": 0.10387171804904938
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 135.11102294921875,
+    "score": 0.06647641211748123
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CO",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 64.9952621459961,
+    "score": 0.05145347863435745
+   }
+  ]
+ },
+ "rxn002": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CN(C)[C+](ON1N=NC2=CC=CC=C21)N(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "FP(F)(F)(F)(F)F",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "CCN(C(C)C)C(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 27.877756118774414,
+    "score": 0.14269693195819855
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CCN(C(C)C)C(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "CN(C)C(ON1N=NC2=C1N=CC=C2)=[N+](C)C.FP(F)(F)(F)(F)F",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 25.814762115478516,
+    "score": 0.13699303567409515
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CCN(C(C)C)C(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "CN(C)C(N1N=N(=O)C2=C1C=CC=N2)=[N+](C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "FP(F)(F)(F)(F)F",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 26.572490692138672,
+    "score": 0.10285237431526184
+   }
+  ]
+ },
+ "rxn003": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "CS(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 151.0791015625,
+    "score": 0.2391643077135086
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "CS(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccccc1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 124.89679718017578,
+    "score": 0.10005971789360046
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "CS(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccccc1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(S(=O)(=O)O)cc1",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 113.36328887939453,
+    "score": 0.03840883448719978
+   }
+  ]
+ },
+ "rxn004": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "O=C(OO)c1cccc(Cl)c1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CSc1nccc(-c2cccnc2)n1>>CS(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "ClCCl",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 17.85089683532715,
+    "score": 0.8090142607688904
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "O=C(OO)c1cccc(Cl)c1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CSc1nccc(-c2cccnc2)n1>>CS(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "ClC(Cl)Cl",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 24.1426944732666,
+    "score": 0.04407000541687012
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "O=C(OO)c1cccc(Cl)c1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CSc1nccc(-c2cccnc2)n1>>CS(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CCOC(C)=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "ClCCl",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 19.586902618408203,
+    "score": 0.01489583682268858
+   }
+  ]
+ },
+ "rxn005": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "CS(=O)(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "O=C([O-])[O-]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "[K+]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 107.57433319091797,
+    "score": 0.11916585266590118
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "CS(=O)(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "[H-]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "[Na+]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 72.81548309326172,
+    "score": 0.0842059850692749
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "CS(=O)(=O)c1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 110.27621459960938,
+    "score": 0.06583795696496964
+   }
+  ]
+ },
+ "rxn006": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccccc1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CC1(C)C2=C(OC3=C1C=CC=C3P(C1=CC=CC=C1)C1=CC=CC=C1)C(P(C1=CC=CC=C1)C1=CC=CC=C1)=CC=C2",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "CC(C)(C)[O-]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "[Na+]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 104.35208129882812,
+    "score": 0.05318459868431091
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 159.8262176513672,
+    "score": 0.019856609404087067
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "C1COCCO1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CC1(C)C2=C(OC3=C1C=CC=C3P(C1=CC=CC=C1)C1=CC=CC=C1)C(P(C1=CC=CC=C1)C1=CC=CC=C1)=CC=C2",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "O=C([O-])[O-]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "[Cs+]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 106.18234252929688,
+    "score": 0.01643301546573639
+   }
+  ]
+ },
+ "rxn007": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccccc1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "C[AlH3](C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 66.06365966796875,
+    "score": 0.39488428831100464
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccccc1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CC(C)(C)[O-]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "[K+]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 83.17176055908203,
+    "score": 0.1900704801082611
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "Cc1ccccc1",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CC(C)(C)[O-]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "[Na+]",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 79.59523010253906,
+    "score": 0.06488737463951111
+   }
+  ]
+ },
+ "rxn008": {
+  "ok": true,
+  "result": [
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "On1nnc2ccccc21",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "CCN=C=NCCCN(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "Cl",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 22.602352142333984,
+    "score": 0.27661147713661194
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "C1=CC2=C(C=C1)N(O[P+](N1CCCC1)(N1CCCC1)N1CCCC1)N=N2",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "FP(F)(F)(F)(F)F",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "CCN(C(C)C)C(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 25.518550872802734,
+    "score": 0.07103800773620605
+   },
+   {
+    "agents": [
+     {
+      "smi_or_name": "Cc1ccc(N)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN1CCN(Cc2ccc(C(=O)O)cc2)CC1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Br",
+      "role": "REACTANT"
+     },
+     {
+      "smi_or_name": "CN(C)C=O",
+      "role": "REAGENT"
+     },
+     {
+      "smi_or_name": "CN(C)[C+](ON1N=NC2=CC=CC=C21)N(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "FP(F)(F)(F)(F)F",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "CCN(C(C)C)C(C)C",
+      "role": "SOLVENT"
+     },
+     {
+      "smi_or_name": "",
+      "role": "CATALYST"
+     }
+    ],
+    "temperature": 26.294139862060547,
+    "score": 0.062458526343107224
+   }
+  ]
+ }
+}
