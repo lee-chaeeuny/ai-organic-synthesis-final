@@ -1,356 +1,414 @@
 {
-  "target": {
-    "name": "imatinib",
-    "name_ko": "이매티닙",
-    "smiles": "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1"
+ "target": {
+  "name": "imatinib",
+  "name_ko": "이매티닙",
+  "smiles": "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1"
+ },
+ "route": {
+  "target_smiles": "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1",
+  "adopted_route_steps": 2,
+  "search": {
+   "routes_in_summary": 8,
+   "top_score": 0.9940398539,
+   "model": {
+    "role": "합성 경로",
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "version": "4.4.1",
+    "policy": "uspto",
+    "stock": "zinc",
+    "executed": true
+   }
   },
-  "route": {
-    "target_smiles": "CC1=C(C=C(C=C1)NC(=O)C1=CC=C(CN2CCN(C)CC2)C=C1)NC1=NC=CC(=N1)C1=CC=CN=C1",
-    "adopted_route_steps": 2,
-    "search": {
-      "routes_in_summary": 8,
-      "top_score": 0.9940398539,
-      "model": {
-        "role": "합성 경로",
-        "repository": "https://github.com/MolecularAI/aizynthfinder",
-        "version": "4.4.1",
-        "policy": "uspto",
-        "stock": "zinc",
-        "executed": true
-      }
+  "steps": [
+   {
+    "forward_step": 1,
+    "id": "rxn001",
+    "reaction_smiles": "Cc1ccc(N)cc1N.COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+    "reaction_class_ko": "아미드 결합 형성",
+    "reactants": [
+     {
+      "smiles": "Cc1ccc(N)cc1N",
+      "name_ko": "4-메틸벤젠-1,3-다이아민",
+      "pubchem_cid": 7261,
+      "stock": "ZINC"
+     },
+     {
+      "smiles": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1",
+      "name_ko": "메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트",
+      "pubchem_cid": 782222,
+      "stock": "ZINC"
+     }
+    ],
+    "product": {
+     "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+     "name_ko": "N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+     "pubchem_cid": 11702833
     },
-    "steps": [
-      {
-        "forward_step": 1,
-        "id": "rxn001",
-        "reaction_smiles": "Cc1ccc(N)cc1N.COC(=O)c1ccc(CN2CCN(C)CC2)cc1>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
-        "reaction_class_ko": "아미드 결합 형성",
-        "reactants": [
-          {
-            "smiles": "Cc1ccc(N)cc1N",
-            "name_ko": "4-메틸벤젠-1,3-다이아민",
-            "pubchem_cid": 7261,
-            "stock": "ZINC"
-          },
-          {
-            "smiles": "COC(=O)c1ccc(CN2CCN(C)CC2)cc1",
-            "name_ko": "메틸 4-[(4-메틸피페라진-1-일)메틸]벤조에이트",
-            "pubchem_cid": 782222,
-            "stock": "ZINC"
-          }
-        ],
-        "product": {
-          "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
-          "name_ko": "N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
-          "pubchem_cid": 11702833
-        },
-        "product_formula": "C20H26N4O",
-        "atoms_lost_from_reactants": "C1H4O1",
-        "atom_balance_ok": true,
-        "policy_probability": 0.6082
-      },
-      {
-        "forward_step": 2,
-        "id": "rxn000",
-        "reaction_smiles": "Clc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
-        "reaction_class_ko": "SNAr (염소 이탈기)",
-        "reactants": [
-          {
-            "smiles": "Clc1nccc(-c2cccnc2)n1",
-            "name_ko": "2-클로로-4-(피리딘-3-일)피리미딘",
-            "pubchem_cid": 11805543,
-            "stock": "ZINC"
-          },
-          {
-            "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
-            "name_ko": "N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
-            "pubchem_cid": 11702833,
-            "stock": "앞 단계 생성물"
-          }
-        ],
-        "product": {
-          "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
-          "name_ko": "이매티닙",
-          "pubchem_cid": 5291
-        },
-        "product_formula": "C29H31N7O",
-        "atoms_lost_from_reactants": "Cl1H1",
-        "atom_balance_ok": true,
-        "policy_probability": 0.0006
-      }
-    ]
-  },
-  "conditions": {
-    "rxn001": {
-      "parrot": [
-        {
-          "rank": 1,
-          "components": {
-            "용매1": "톨루엔",
-            "시약1": "트라이메틸알루미늄(AlMe3)"
-          },
-          "score": -0.868,
-          "review_flags": []
-        },
-        {
-          "rank": 2,
-          "components": {
-            "용매1": "메탄올"
-          },
-          "score": -3.003,
-          "review_flags": []
-        },
-        {
-          "rank": 3,
-          "components": {
-            "용매1": "메탄올",
-            "시약1": "소듐메톡사이드"
-          },
-          "score": -3.382,
-          "review_flags": []
-        }
-      ],
-      "askcos": null,
-      "askcos_note": "환경 제약으로 실행하지 않았다. 반응 온도를 내는 모델이 없다.",
-      "temperature_predicted": false
+    "product_formula": "C20H26N4O",
+    "atoms_lost_from_reactants": "C1H4O1",
+    "atom_balance_ok": true,
+    "policy_probability": 0.6082
+   },
+   {
+    "forward_step": 2,
+    "id": "rxn000",
+    "reaction_smiles": "Clc1nccc(-c2cccnc2)n1.Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N>>Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "reaction_class_ko": "SNAr (염소 이탈기)",
+    "reactants": [
+     {
+      "smiles": "Clc1nccc(-c2cccnc2)n1",
+      "name_ko": "2-클로로-4-(피리딘-3-일)피리미딘",
+      "pubchem_cid": 11805543,
+      "stock": "ZINC"
+     },
+     {
+      "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1N",
+      "name_ko": "N-(5-아미노-2-메틸페닐)-4-[(4-메틸피페라진-1-일)메틸]벤즈아마이드",
+      "pubchem_cid": 11702833,
+      "stock": "앞 단계 생성물"
+     }
+    ],
+    "product": {
+     "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+     "name_ko": "이매티닙",
+     "pubchem_cid": 5291
     },
-    "rxn000": {
-      "parrot": [
-        {
-          "rank": 1,
-          "components": {
-            "용매1": "DMF",
-            "시약1": "DIPEA"
-          },
-          "score": -2.691,
-          "review_flags": []
-        },
-        {
-          "rank": 2,
-          "components": {
-            "용매1": "1,4-다이옥산",
-            "시약1": "p-TsOH",
-            "시약2": "물"
-          },
-          "score": -3.071,
-          "review_flags": []
-        },
-        {
-          "rank": 3,
-          "components": {
-            "용매1": "THF",
-            "시약1": "수소화나트륨(NaH)"
-          },
-          "score": -3.628,
-          "review_flags": []
-        }
-      ],
-      "askcos": null,
-      "askcos_note": "환경 제약으로 실행하지 않았다. 반응 온도를 내는 모델이 없다.",
-      "temperature_predicted": false
-    }
-  },
-  "yields": {
-    "per_step": {
-      "rxn001": {
-        "yieldbert_raw_percent": 47.43,
-        "drfp_raw_percent": 27.44,
-        "drfp_tree_std_pp": 29.72,
-        "applicable": {
-          "yieldbert": false,
-          "drfp": false
-        },
-        "reasons": {
-          "yieldbert": "적용 불가: 학습 반응군(Buchwald-Hartwig C-N 커플링) 밖 / Pd 공급원이 조건 예측에 없음",
-          "drfp": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
-        },
-        "reported_yield_percent": null
-      },
-      "rxn000": {
-        "yieldbert_raw_percent": 42.99,
-        "drfp_raw_percent": 33.29,
-        "drfp_tree_std_pp": 28.79,
-        "applicable": {
-          "yieldbert": false,
-          "drfp": false
-        },
-        "reasons": {
-          "yieldbert": "적용 불가: 학습 반응군(Buchwald-Hartwig C-N 커플링) 밖 / Pd 공급원이 조건 예측에 없음",
-          "drfp": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
-        },
-        "reported_yield_percent": null
-      }
-    },
-    "checks": {
-      "yieldbert": {
-        "model": "Yield-BERT (rxn_yields)",
-        "checkpoint": "rxn_yields/trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
-        "training_reaction_class": "Buchwald-Hartwig C-N coupling (Dreher & Doyle)",
-        "held_out_n": 300,
-        "held_out_mae_pp": 4.14,
-        "held_out_r2": 0.9497,
-        "mean_baseline_mae_pp": 24.75,
-        "in_domain_controls": [
-          {
-            "row_index": 2906,
-            "true_yield_percent": 0.0,
-            "predicted_yield_percent": 0.73,
-            "absolute_error_percentage_points": 0.73
-          },
-          {
-            "row_index": 3384,
-            "true_yield_percent": 1.01,
-            "predicted_yield_percent": 2.12,
-            "absolute_error_percentage_points": 1.11
-          },
-          {
-            "row_index": 3369,
-            "true_yield_percent": 4.11,
-            "predicted_yield_percent": 3.68,
-            "absolute_error_percentage_points": 0.43
-          },
-          {
-            "row_index": 3502,
-            "true_yield_percent": 9.33,
-            "predicted_yield_percent": 8.64,
-            "absolute_error_percentage_points": 0.69
-          },
-          {
-            "row_index": 3690,
-            "true_yield_percent": 15.19,
-            "predicted_yield_percent": 23.3,
-            "absolute_error_percentage_points": 8.11
-          },
-          {
-            "row_index": 2964,
-            "true_yield_percent": 23.32,
-            "predicted_yield_percent": 24.71,
-            "absolute_error_percentage_points": 1.4
-          },
-          {
-            "row_index": 3475,
-            "true_yield_percent": 31.39,
-            "predicted_yield_percent": 29.66,
-            "absolute_error_percentage_points": 1.74
-          },
-          {
-            "row_index": 2814,
-            "true_yield_percent": 40.33,
-            "predicted_yield_percent": 41.45,
-            "absolute_error_percentage_points": 1.12
-          },
-          {
-            "row_index": 2780,
-            "true_yield_percent": 49.3,
-            "predicted_yield_percent": 46.35,
-            "absolute_error_percentage_points": 2.95
-          },
-          {
-            "row_index": 3095,
-            "true_yield_percent": 58.01,
-            "predicted_yield_percent": 53.74,
-            "absolute_error_percentage_points": 4.27
-          },
-          {
-            "row_index": 3458,
-            "true_yield_percent": 70.14,
-            "predicted_yield_percent": 72.95,
-            "absolute_error_percentage_points": 2.81
-          },
-          {
-            "row_index": 3234,
-            "true_yield_percent": 80.59,
-            "predicted_yield_percent": 85.44,
-            "absolute_error_percentage_points": 4.85
-          }
-        ],
-        "rank_flips": []
-      },
-      "drfp_random_forest": {
-        "dataset": "AstraZeneca ELN (drfp 저장소 data/az)",
-        "train_plus_validation_samples": 577,
-        "test_samples": 225,
-        "fingerprint_bits": 2048,
-        "random_forest_trees": 1000,
-        "mae_pp": 20.82,
-        "r2": 0.2348,
-        "mean_baseline_mae_pp": 25.59
-      }
-    },
-    "ranking_permitted": false
-  },
-  "synthex": {
-    "executed": true,
-    "model": "gemini-3.7-flash",
-    "status": "failed",
-    "current_stage": "analyses",
-    "failure": {
-      "stage": "analyses",
-      "category": "ValueError",
-      "message": "every item in stage 'analyses' failed; first failure was ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h42m1.721495413s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '49321s'}]}}"
-    }
-  },
-  "models": {
-    "AiZynthFinder": {
-      "role": "합성 경로",
-      "repository": "https://github.com/MolecularAI/aizynthfinder",
-      "version": "4.4.1",
-      "policy": "uspto",
-      "stock": "zinc",
-      "executed": true
-    },
-    "SynthEx": {
-      "role": "합성 경로",
-      "repository": "https://github.com/schwallergroup/synthex/tree/submission",
-      "version": "submission 브랜치",
-      "llm": "Gemini",
-      "executed": true,
-      "note": "경로 3건 생성. analyses 단계는 LLM 호출 한도로 미완료."
-    },
-    "ASKCOS context_recommender": {
-      "role": "합성 조건",
-      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
-      "version": "1.0-cpu 이미지",
-      "executed": false,
-      "note": "이미지 빌드와 모델 내려받기까지 완료. Rosetta 2 에뮬레이션에서 AVX 명령어를 쓸 수 없어 TensorFlow 추론이 기동하지 않았다."
-    },
-    "Parrot": {
-      "role": "합성 조건",
-      "repository": "https://github.com/wangxr0526/Parrot",
-      "config": "config_inference_use_uspto.yaml",
-      "executed": true,
-      "note": "공개 USPTO 설정은 온도를 예측하지 않는다."
-    },
-    "Yield-BERT (rxn_yields)": {
-      "role": "산출율(수율)",
-      "repository": "https://github.com/rxn4chemistry/rxn_yields",
-      "checkpoint": "buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
-      "model_class": "rxn_yields.core.SmilesClassificationModel",
-      "executed": true
-    },
-    "DRFP + RandomForest": {
-      "role": "산출율(수율)",
-      "repository": "https://github.com/reymond-group/drfp",
-      "fingerprint": "2048 bit, radius 3, rings",
-      "regressor": "sklearn RandomForestRegressor(1000)",
-      "training_data": "AstraZeneca ELN (data/az)",
-      "executed": true
-    }
-  },
-  "environment": {
-    "python": "3.11.18",
-    "platform": "macOS-15.7.4-arm64-arm-64bit",
-    "rdkit": "2026.09.2",
-    "generated_at": "2026-12-17 15:17:12"
-  },
-  "names_missing": [],
-  "all_reactions_count": 9,
-  "route_alternatives_count": 8,
-  "condition_conflicts": [
-    {
-      "id": "rxn004",
-      "rank": 3,
-      "flag": "3-클로로과벤조산 (mCPBA) + 수산화나트륨: 과산이 염기와 반응해 산화제로 쓰이지 못한다"
-    }
+    "product_formula": "C29H31N7O",
+    "atoms_lost_from_reactants": "Cl1H1",
+    "atom_balance_ok": true,
+    "policy_probability": 0.0006
+   }
   ]
+ },
+ "conditions": {
+  "rxn001": {
+   "parrot": [
+    {
+     "rank": 1,
+     "components": {
+      "용매1": "톨루엔",
+      "시약1": "트라이메틸알루미늄(AlMe3)"
+     },
+     "score": -0.868,
+     "review_flags": []
+    },
+    {
+     "rank": 2,
+     "components": {
+      "용매1": "메탄올"
+     },
+     "score": -3.003,
+     "review_flags": []
+    },
+    {
+     "rank": 3,
+     "components": {
+      "용매1": "메탄올",
+      "시약1": "소듐메톡사이드"
+     },
+     "score": -3.382,
+     "review_flags": []
+    }
+   ],
+   "askcos": [
+    {
+     "rank": 1,
+     "solvent": "메탄올",
+     "reagent": "소듐메톡사이드",
+     "catalyst": "",
+     "temperature_c": 50.8,
+     "score": 0.1039
+    },
+    {
+     "rank": 2,
+     "solvent": "",
+     "reagent": "",
+     "catalyst": "",
+     "temperature_c": 135.1,
+     "score": 0.0665
+    },
+    {
+     "rank": 3,
+     "solvent": "메탄올",
+     "reagent": "",
+     "catalyst": "",
+     "temperature_c": 65.0,
+     "score": 0.0515
+    }
+   ],
+   "askcos_note": "API 응답의 역할 이름표는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 화합물 정체를 기준으로 다시 분류했다.",
+   "temperature_predicted": true
+  },
+  "rxn000": {
+   "parrot": [
+    {
+     "rank": 1,
+     "components": {
+      "용매1": "DMF",
+      "시약1": "DIPEA"
+     },
+     "score": -2.691,
+     "review_flags": []
+    },
+    {
+     "rank": 2,
+     "components": {
+      "용매1": "1,4-다이옥산",
+      "시약1": "p-TsOH",
+      "시약2": "물"
+     },
+     "score": -3.071,
+     "review_flags": []
+    },
+    {
+     "rank": 3,
+     "components": {
+      "용매1": "THF",
+      "시약1": "수소화나트륨(NaH)"
+     },
+     "score": -3.628,
+     "review_flags": []
+    }
+   ],
+   "askcos": [
+    {
+     "rank": 1,
+     "solvent": "1,4-다이옥산",
+     "reagent": "",
+     "catalyst": "",
+     "temperature_c": 119.2,
+     "score": 0.1009
+    },
+    {
+     "rank": 2,
+     "solvent": "",
+     "reagent": "",
+     "catalyst": "",
+     "temperature_c": 149.0,
+     "score": 0.0793
+    },
+    {
+     "rank": 3,
+     "solvent": "피리딘",
+     "reagent": "",
+     "catalyst": "",
+     "temperature_c": 126.7,
+     "score": 0.0571
+    }
+   ],
+   "askcos_note": "API 응답의 역할 이름표는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 화합물 정체를 기준으로 다시 분류했다.",
+   "temperature_predicted": true
+  }
+ },
+ "yields": {
+  "per_step": {
+   "rxn001": {
+    "yieldbert_raw_percent": 47.43,
+    "drfp_raw_percent": 27.44,
+    "drfp_tree_std_pp": 29.72,
+    "applicable": {
+     "yieldbert": false,
+     "drfp": false
+    },
+    "reasons": {
+     "yieldbert": "적용 불가: 학습 반응군(Buchwald-Hartwig C-N 커플링) 밖 / Pd 공급원이 조건 예측에 없음",
+     "drfp": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+    },
+    "reported_yield_percent": null
+   },
+   "rxn000": {
+    "yieldbert_raw_percent": 42.99,
+    "drfp_raw_percent": 33.29,
+    "drfp_tree_std_pp": 28.79,
+    "applicable": {
+     "yieldbert": false,
+     "drfp": false
+    },
+    "reasons": {
+     "yieldbert": "적용 불가: 학습 반응군(Buchwald-Hartwig C-N 커플링) 밖 / Pd 공급원이 조건 예측에 없음",
+     "drfp": "적용 불가: 학습 반응군(아릴 할라이드 + 아민 C-N 커플링) 밖"
+    },
+    "reported_yield_percent": null
+   }
+  },
+  "checks": {
+   "yieldbert": {
+    "model": "Yield-BERT (rxn_yields)",
+    "checkpoint": "rxn_yields/trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+    "training_reaction_class": "Buchwald-Hartwig C-N coupling (Dreher & Doyle)",
+    "held_out_n": 300,
+    "held_out_mae_pp": 4.14,
+    "held_out_r2": 0.9497,
+    "mean_baseline_mae_pp": 24.75,
+    "in_domain_controls": [
+     {
+      "row_index": 2906,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 0.73,
+      "absolute_error_percentage_points": 0.73
+     },
+     {
+      "row_index": 3384,
+      "true_yield_percent": 1.01,
+      "predicted_yield_percent": 2.12,
+      "absolute_error_percentage_points": 1.11
+     },
+     {
+      "row_index": 3369,
+      "true_yield_percent": 4.11,
+      "predicted_yield_percent": 3.68,
+      "absolute_error_percentage_points": 0.43
+     },
+     {
+      "row_index": 3502,
+      "true_yield_percent": 9.33,
+      "predicted_yield_percent": 8.64,
+      "absolute_error_percentage_points": 0.69
+     },
+     {
+      "row_index": 3690,
+      "true_yield_percent": 15.19,
+      "predicted_yield_percent": 23.3,
+      "absolute_error_percentage_points": 8.11
+     },
+     {
+      "row_index": 2964,
+      "true_yield_percent": 23.32,
+      "predicted_yield_percent": 24.71,
+      "absolute_error_percentage_points": 1.4
+     },
+     {
+      "row_index": 3475,
+      "true_yield_percent": 31.39,
+      "predicted_yield_percent": 29.66,
+      "absolute_error_percentage_points": 1.74
+     },
+     {
+      "row_index": 2814,
+      "true_yield_percent": 40.33,
+      "predicted_yield_percent": 41.45,
+      "absolute_error_percentage_points": 1.12
+     },
+     {
+      "row_index": 2780,
+      "true_yield_percent": 49.3,
+      "predicted_yield_percent": 46.35,
+      "absolute_error_percentage_points": 2.95
+     },
+     {
+      "row_index": 3095,
+      "true_yield_percent": 58.01,
+      "predicted_yield_percent": 53.74,
+      "absolute_error_percentage_points": 4.27
+     },
+     {
+      "row_index": 3458,
+      "true_yield_percent": 70.14,
+      "predicted_yield_percent": 72.95,
+      "absolute_error_percentage_points": 2.81
+     },
+     {
+      "row_index": 3234,
+      "true_yield_percent": 80.59,
+      "predicted_yield_percent": 85.44,
+      "absolute_error_percentage_points": 4.85
+     }
+    ],
+    "rank_flips": []
+   },
+   "drfp_random_forest": {
+    "dataset": "AstraZeneca ELN (drfp 저장소 data/az)",
+    "train_plus_validation_samples": 577,
+    "test_samples": 225,
+    "fingerprint_bits": 2048,
+    "random_forest_trees": 1000,
+    "mae_pp": 20.82,
+    "r2": 0.2348,
+    "mean_baseline_mae_pp": 25.59
+   }
+  },
+  "ranking_permitted": false
+ },
+ "synthex": {
+  "executed": true,
+  "model": "gemini-3.7-flash",
+  "status": "failed",
+  "current_stage": "analyses",
+  "failure": {
+   "stage": "analyses",
+   "category": "ValueError",
+   "message": "every item in stage 'analyses' failed; first failure was ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h42m1.721495413s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '49321s'}]}}"
+  }
+ },
+ "models": {
+  "AiZynthFinder": {
+   "role": "합성 경로",
+   "repository": "https://github.com/MolecularAI/aizynthfinder",
+   "version": "4.4.1",
+   "policy": "uspto",
+   "stock": "zinc",
+   "executed": true
+  },
+  "SynthEx": {
+   "role": "합성 경로",
+   "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+   "version": "submission 브랜치",
+   "llm": "Gemini",
+   "executed": true,
+   "note": "경로 3건 생성. analyses 단계는 LLM 호출 한도로 미완료."
+  },
+  "ASKCOS context_recommender": {
+   "role": "합성 조건",
+   "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+   "version": "1.0-cpu 이미지",
+   "executed": false,
+   "note": "이미지 빌드와 모델 내려받기까지 완료. Rosetta 2 에뮬레이션에서 AVX 명령어를 쓸 수 없어 TensorFlow 추론이 기동하지 않았다."
+  },
+  "Parrot": {
+   "role": "합성 조건",
+   "repository": "https://github.com/wangxr0526/Parrot",
+   "config": "config_inference_use_uspto.yaml",
+   "executed": true,
+   "note": "공개 USPTO 설정은 온도를 예측하지 않는다."
+  },
+  "Yield-BERT (rxn_yields)": {
+   "role": "산출율(수율)",
+   "repository": "https://github.com/rxn4chemistry/rxn_yields",
+   "checkpoint": "buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+   "model_class": "rxn_yields.core.SmilesClassificationModel",
+   "executed": true
+  },
+  "DRFP + RandomForest": {
+   "role": "산출율(수율)",
+   "repository": "https://github.com/reymond-group/drfp",
+   "fingerprint": "2048 bit, radius 3, rings",
+   "regressor": "sklearn RandomForestRegressor(1000)",
+   "training_data": "AstraZeneca ELN (data/az)",
+   "executed": true
+  }
+ },
+ "environment": {
+  "python": "3.11.18",
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "rdkit": "2026.09.2",
+  "generated_at": "2026-12-17 15:17:12"
+ },
+ "names_missing": [],
+ "all_reactions_count": 9,
+ "route_alternatives_count": 8,
+ "condition_conflicts": [
+  {
+   "id": "rxn004",
+   "rank": 3,
+   "flag": "3-클로로과벤조산 (mCPBA) + 수산화나트륨: 과산이 염기와 반응해 산화제로 쓰이지 못한다"
+  }
+ ],
+ "askcos_run": {
+  "executed": true,
+  "reactions": 9,
+  "conditions_per_reaction": 3,
+  "environment": "x86_64 리눅스 (GitHub Codespaces). 애플 실리콘에서는 TensorFlow가 요구하는 AVX 명령어를 에뮬레이션 계층이 제공하지 않아 추론이 되지 않았다.",
+  "endpoint": "POST /api/v1/condition",
+  "role_label_note": "API 응답의 역할 이름표는 모델 출력 자리 순서를 그대로 붙인 것이어서 화학적 역할과 일치하지 않는다. 화합물 정체를 기준으로 다시 분류했다."
+ }
 }

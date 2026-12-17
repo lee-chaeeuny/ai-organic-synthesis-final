@@ -1,0 +1,32 @@
+{
+ "added": {
+  "c1ccncc1": "피리딘",
+  "C[O-]": "메톡사이드 이온",
+  "[Na+]": "소듐 이온",
+  "[K+]": "칼륨 이온",
+  "[Cs+]": "세슘 이온",
+  "[H-]": "수소화 이온",
+  "O=C([O-])[O-]": "탄산 이온",
+  "CC(C)(C)[O-]": "tert-뷰톡사이드 이온",
+  "FP(F)(F)(F)(F)F": "헥사플루오로인산 이온",
+  "C[AlH3](C)C": "트라이메틸알루미늄(AlMe3)",
+  "On1nnc2ccccc21": "1-하이드록시벤조트라이아졸 (HOBt)",
+  "CN(C)[C+](ON1N=NC2=CC=CC=C21)N(C)C": "HBTU 양이온",
+  "CN(C)C(ON1N=NC2=C1N=CC=C2)=[N+](C)C.FP(F)(F)(F)(F)F": "HATU",
+  "CN(C)C(N1N=N(=O)C2=C1C=CC=N2)=[N+](C)C": "HATU (N-결합 이성질체)",
+  "C1=CC2=C(C=C1)N(O[P+](N1CCCC1)(N1CCCC1)N1CCCC1)N=N2": "PyBOP 양이온",
+  "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]": "팔라듐-다이벤질리덴아세톤 [Pd(dba)]",
+  "CC1(C)C2=C(OC3=C1C=CC=C3P(C1=CC=CC=C1)C1=CC=CC=C1)C(P(C1=CC=CC=C1)C1=CC=CC=C1)=CC=C2": "Xantphos"
+ },
+ "salts": {
+  "C[O-]+[Na+]": "소듐메톡사이드",
+  "[H-]+[Na+]": "수소화나트륨 (NaH)",
+  "O=C([O-])[O-]+[K+]": "탄산칼륨",
+  "O=C([O-])[O-]+[Cs+]": "탄산세슘",
+  "CC(C)(C)[O-]+[Na+]": "소듐 tert-뷰톡사이드 (NaOtBu)",
+  "CC(C)(C)[O-]+[K+]": "포타슘 tert-뷰톡사이드 (KOtBu)",
+  "CN(C)[C+](ON1N=NC2=CC=CC=C21)N(C)C+FP(F)(F)(F)(F)F": "HBTU",
+  "C1=CC2=C(C=C1)N(O[P+](N1CCCC1)(N1CCCC1)N1CCCC1)N=N2+FP(F)(F)(F)(F)F": "PyBOP",
+  "CCN=C=NCCCN(C)C+Cl": "EDC 염산염"
+ }
+}
