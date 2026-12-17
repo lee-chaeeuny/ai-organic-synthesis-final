@@ -2,26 +2,26 @@
   "model_requested": "solar-pro4",
   "model_returned": "solar-pro4-260806",
   "reasoning_effort": "max",
-  "max_tokens": 32000,
+  "max_tokens": 64000,
   "temperature": 0.2,
   "base_url": "https://api.upstage.ai/v1",
   "finish_reason": "stop",
   "usage": {
-    "prompt_tokens": 13373,
-    "completion_tokens": 10337,
-    "total_tokens": 23710,
+    "prompt_tokens": 14273,
+    "completion_tokens": 13734,
+    "total_tokens": 28007,
     "prompt_tokens_details": {
       "cached_tokens": 0,
       "audio_tokens": 0
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 3574,
+      "reasoning_tokens": 6664,
       "audio_tokens": 0,
       "accepted_prediction_tokens": 0,
       "rejected_prediction_tokens": 0
     }
   },
-  "prompt_chars": 32140,
-  "elapsed_sec": 36.4,
-  "generated_at": "2026-12-17 16:02:15"
+  "prompt_chars": 34416,
+  "elapsed_sec": 47.8,
+  "generated_at": "2026-12-17 17:58:26"
 }

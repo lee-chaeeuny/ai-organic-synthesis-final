@@ -123,7 +123,7 @@ def main():
         walk_strings(rv, {"comment", "issue", "problem", "reason", "critique",
                           "description", "summary"}, notes)
         note_text = " / ".join(
-            str(x) for vals in notes.values() for x in vals if isinstance(x, str))[:600]
+            str(x) for vals in notes.values() for x in vals if isinstance(x, str))[:2500]
 
         n_steps = 0
         def count_steps(o, d=0):
@@ -152,7 +152,7 @@ def main():
         rows.append([i, n_steps,
                      " | ".join(rxns[:3]),
                      "; ".join("%s=%s" % (k, v[0]) for k, v in verdict.items()),
-                     note_text[:300]])
+                     note_text])
 
     summary = {
         "model": "SynthEx",

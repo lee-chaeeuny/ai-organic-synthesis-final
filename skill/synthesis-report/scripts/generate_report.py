@@ -137,7 +137,7 @@ def main():
     ap.add_argument("--model", default="solar-pro4")
     ap.add_argument("--reasoning", default="max",
                     choices=["none", "minimal", "low", "medium", "high", "xhigh", "max"])
-    ap.add_argument("--max-tokens", type=int, default=32000)
+    ap.add_argument("--max-tokens", type=int, default=64000)
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--retries", type=int, default=2, help="같은 설정으로 다시 시도할 횟수")

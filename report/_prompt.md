@@ -17,7 +17,7 @@ description: 물질 이름과 SMILES가 주어지면 합성 경로·반응 조�
 | 엔드포인트 | `https://api.upstage.ai/v1/chat/completions` |
 | 컨텍스트 | 512K. 이 스킬의 입력은 2만 토큰 이하라 분할하지 않는다 |
 | `reasoning_effort` | **`max`** |
-| `max_tokens` | **32000** (보고서가 중간에 잘리지 않게 한다) |
+| `max_tokens` | **64000**. 이 값은 추론과 본문을 합한 한도다. `reasoning_effort=max` 에서는 추론만으로 3만 토큰을 넘기기도 하므로, 32000 으로 두면 본문이 비어서 돌아온다 |
 | `temperature` | 0.2 |
 
 `reasoning_effort`를 지정하지 않으면 기본값으로 돌아가 같은 입력에서도 결과가 달라진다. 반드시 명시한다.
@@ -64,7 +64,7 @@ skill/synthesis-report/
 7. **취합** `python skill/synthesis-report/scripts/collect_results.py --dir results/<이름>`. `names_missing`에 나온 화합물은 `names.json`에 이름을 추가한다.
 8. **그림** `make_figures.py`, `draw_routes_hq.py`로 `report/figures/`를 채운다.
 9. **보고서 작성** 아래 "보고서 구성"과 "문체와 근거"를 따라 `report/report.md`를 쓴다.
-10. **검산과 변환** `python skill/synthesis-report/scripts/check_numbers.py --report report/report.md --dir results/<이름>`가 근거 없는 수치를 보고하지 않을 때까지, `report.md`의 수치를 `summary.json`과 `tables/`에서 다시 가져온다. 통과한 뒤 `md_to_docx.py`로 변환한다.
+10. **검산과 변환** `python skill/synthesis-report/scripts/check_numbers.py --report report/report.md --dir results/<이름>`와 `python skill/synthesis-report/scripts/check_text.py --report report/report.md --dir results/<이름>` 이 **둘 다 지적 0개**가 될 때까지 고친다. 고치는 대상은 보고서가 아니라 이 지침이다. 통과한 뒤 `md_to_docx.py`로 변환한다.
 
 # 사용하는 모델
 
@@ -124,7 +124,13 @@ skill/synthesis-report/
 
 학습 범위 밖 반응에서 예측값이 어떻게 움직이는지는 추측하지 말고 `all_reactions.csv`의 9건을 직접 보고 쓴다. 값이 좁은 구간에 몰려 있으면 그 구간을 숫자로 적고, 대조군이 실측을 따라간 범위와 비교한다.
 
-**셋 다 "예"일 때만** 그 값을 수율로 보고한다. 하나라도 "아니오"이면 원시 수치는 표에 진단값으로만 두고, 보고 수율은 "예측하지 못함"으로 쓴다. 적용 가능한 경우에도 나무 간 표준편차가 예측값에 맞먹으면 그 사실을 함께 쓴다.
+적용 판정 결과를 쓸 때는 **전체 반응 9건 기준인지, 채택 경로의 단계 기준인지 매번 밝힌다.** 범위를 밝히지 않으면 "적용 가능한 반응이 없다"와 "한 건 있다"가 같은 절에서 충돌한다. 두 집합의 숫자가 서로 어긋나지 않는지 확인한다.
+
+반응 유형이 학습 범위 안인지와, 입력 구성이 맞는지는 **서로 다른 조건이다.** 유형은 맞는데 성분이 빠져서 적용 불가인 경우를 "학습 범위 밖"이라고 쓰지 않는다. 그 경우에는 "유형은 학습 범위 안이지만 Pd 공급원이 빠져 적용하지 못했다"처럼 사유를 구분해 쓴다.
+
+판정은 **모델별로 따로** 한다. 한 모델이라도 세 조건을 모두 통과하면 **그 모델의 값이 그 반응의 보고 수율**이다. 두 모델이 모두 통과해야 하는 것이 아니다. 통과한 모델이 둘이면 Yield-BERT 값을 쓴다.
+
+**셋 다 "예"일 때만** 그 값을 수율로 보고한다. 적용 가능한 반응이 한 건이라도 있으면, 채택 경로 밖의 반응이라도 **6절 본문에 그 반응과 값을 따로 적는다.** 표 안에만 두고 넘어가지 않는다. 적용 가능한 반응이 하나도 없으면 그 사실을 한 문장으로 쓴다. 하나라도 "아니오"이면 원시 수치는 표에 진단값으로만 두고, 보고 수율은 "예측하지 못함"으로 쓴다. 적용 가능한 경우에도 나무 간 표준편차가 예측값에 맞먹으면 그 사실을 함께 쓴다.
 
 단계 수율을 곱한 전체 수율이나 수율에 따른 경로 순위를 **만들지 않는다**.
 
@@ -143,7 +149,16 @@ skill/synthesis-report/
 9. 보고서에 `# 완료 점검` 절이 없다.
 10. 보고서에 나오는 화합물 이름이 모두 `names.json` 또는 원본 기록(`synthex_summary.json` 등)에 있는 표기와 같다. 줄이거나 바꾼 이름이 없다.
 11. "학습에 쓰지 않은"과 "학습 범위 밖"을 섞어 쓴 문장이 없다.
-12. "~하지 않는다", "~해야 한다"로 끝나는 지시문이 본문에 없다.
+12. "~하지 않는다", "~해야 한다"로 끝나는 지시문이 본문과 표 칸에 없다.
+13. 보고서 첫 줄이 물질 이름이 들어간 제목이다.
+14. 8절이 일곱 소제목으로 나뉘어 있다.
+15. `tables/all_reactions.csv`에서 적용 가능이 True 인 반응이 있으면, 그 반응과 값이 6절 본문에 있다.
+16. 적용 판정을 언급한 모든 문장이 서로 어긋나지 않는다. 특히 "적용 가능한 반응이 없다"와 "한 건 있다"가 함께 있지 않다.
+17. 반응 유형이 학습 범위 안인 반응(Buchwald-Hartwig)을 "학습 범위 밖"이라고 쓴 문장이 없다.
+18. 그림 번호를 본문에서 언급했다면 실제로 넣은 그림 수와 맞는다.
+19. 문헌·특허·실험 보고를 언급한 문장이 없다. 자료 밖 지식으로 경로나 조건을 정당화한 문장이 없다.
+20. 화합물 이름의 철자가 `names.json` 과 글자 단위로 같다.
+21. `check_text.py` 가 지적 0개를 보고한다. (URL 철자, 단위, 지침 문장, 자료 밖 근거를 기계로 확인한다)
 
 # 중단 조건
 
@@ -168,8 +183,20 @@ skill/synthesis-report/
 | 5. 합성 조건 예측 결과 | 반응마다 상위 3개 후보와 화학적 검토. `review_flags`에 걸린 후보는 반드시 표시 | 표: `all_conditions_top3.csv` |
 | 6. 산출율 예측 결과 | 두 모델의 원시 출력, 적용 판정과 이유, 보고 수율, 대조군 검증. **전체 9건의 원시 출력(`all_reactions.csv`)이 어느 범위에 분포하는지 실제 값으로 쓴다** | 표: `yields.csv` `model_checks.csv` |
 | 7. 종합 및 고찰 | 채택 경로의 단계별 조건과 수율을 모아 정리하고 채택 기준을 쓴다 | 표 |
-| 8. AI 모델의 성능 및 한계점 | 재현성, 재고 의존성, 적용 범위 이탈, 모델 간 불일치, 미수행 모델, 점수의 해석 | 표 |
+| 8. AI 모델의 성능 및 한계점 | 아래 일곱 가지를 **각각 소제목으로 나누어** 쓴다. 표 한 개로 묶지 않는다 | 표 |
 | 9. 참고 | 모델 저장소와 버전 | 표 |
+
+보고서 첫 줄은 `# 이매티닙(Imatinib) 합성 경로·조건·산출율 예측 보고서` 처럼 **물질 이름이 들어간 제목**이다. 절은 그 아래 `## 1. 서론` 부터 시작한다.
+
+8절은 아래 일곱 소제목으로 나눈다. 각 소제목 아래에 **이 프로젝트에서 실제로 관찰한 내용**을 두세 문장씩 쓴다. 표 한 개로 묶어 한 줄씩 적지 않는다.
+
+1. 재현성 — 같은 입력으로 다시 돌렸을 때 무엇이 같았고 무엇이 달라질 수 있는지
+2. 재고 의존성 — 재고 목록이 탐색 결과를 어떻게 제한했는지
+3. 적용 범위 이탈 — 9건의 원시 출력이 어느 구간에 몰렸는지, 대조군과 어떻게 달랐는지
+4. 모델 간 불일치 — 두 경로 모델이 무엇을 다르게 냈는지
+5. 조건 예측의 한계 — 온도가 없는 점, 필수 촉매 누락, 성분끼리 반응하는 후보
+6. 미수행 모델 — 어디까지 갔고 왜 멈췄는지
+7. 점수의 해석 — 각 점수가 무엇이고 무엇이 아닌지
 
 절 번호는 1에서 9까지 한 자리 정수만 쓴다. **하위 제목에는 번호를 붙이지 않는다** (`### 탐색 통계`로 쓰고 `### 4.1 탐색 통계`로 쓰지 않는다). 소수점 번호는 검산기가 수치로 읽어 근거 없는 값으로 잡는다.
 
@@ -196,8 +223,12 @@ skill/synthesis-report/
 
 - 한국어 평서문(~다). 한 문단은 **세 문장 이하**.
 - 수치, SMILES, 화합물 이름은 `summary.json`, `tables/`, `names.json`에서만 가져온다. 값이 없으면 "예측하지 못했다"고 쓴다.
+- **자료에 없는 근거를 끌어오지 않는다.** 문헌, 특허, 실험 보고, 산업 공정에 대한 언급은 `results/` 안에 그 출처가 있을 때만 쓴다. "문헌에 보고된", "알려져 있다", "일반적으로 쓰인다" 같은 표현으로 자료 밖 지식을 보태지 않는다. 경로나 조건이 타당해 보이는 이유를 쓸 때도 `step_notes.md`와 표에 있는 사실만 근거로 든다.
 - **화합물 이름을 줄이거나 바꾸지 않는다.** 자료에 영문 이름만 있으면 그 영문을 그대로 쓰거나 한 글자도 빼지 않고 옮긴다. 비슷해 보이는 짧은 이름으로 대체하면 다른 물질이 된다. 예를 들어 자료의 `pyridin-3-ylboronic acid`를 "피롤"로 줄여 쓰면 안 된다. 옮긴 이름이 확실하지 않으면 영문 원문을 괄호로 함께 적는다.
 - SynthEx 의 Critic 검토 의견에 나오는 화합물과 반응 이름은 그 기록의 표현을 그대로 옮긴다.
+- **저장소 주소는 `model_versions.json` 에서 글자 단위로 그대로 옮긴다.** 한 글자만 달라도 열리지 않는 주소가 된다. 외워서 쓰지 않는다.
+- **단위를 구분한다.** 수율과 예측값은 `%`, 오차·표준편차·MAE 는 `%p` 다. 수율 값에 `%p` 를 붙이지 않는다.
+- **생성 횟수, 실행 횟수처럼 자료에 없는 사실을 쓰지 않는다.**
 - 화학 설명은 `step_notes.md`에 있는 내용만 쓴다. 명칭, 원자 번호, 결합 차수를 새로 설명하지 않는다.
 - 모델 점수(정책 확률, Parrot 점수)는 수율이 아님을 처음 한 번만 쓰고, 서로 다른 모델의 점수를 비교하지 않는다.
 - 한계는 **어떤 값이 어떤 조건에서 맞지 않았는지**로 한 번만 쓴다. "참고용입니다", "정확하지 않을 수 있습니다" 같은 면책 문구를 쓰지 않는다.
@@ -210,8 +241,11 @@ skill/synthesis-report/
   - 나쁜 예: "두 모델의 결과가 다르면 어느 쪽이 맞다고 쓰지 않는다."
   - 좋은 예: "두 모델은 서로 다른 경로 수를 냈다. 어느 쪽이 실험적으로 맞는지는 이 결과만으로 판단할 수 없다."
 - 이 지침의 절차 번호(3번 절차 등), 스크립트 이름, 열 이름(`review_flags` 등)을 본문에 쓰지 않는다. 내용을 우리말로 풀어 쓴다.
-  - 나쁜 예: "3번 절차의 검증을 통해 확인하였다." / "검토 플래그는 아래 표에 표시하였다."
+  - 나쁜 예: "3번 절차의 검증을 통해 확인하였다." / "검토 플래그는 아래 표에 표시하였다." / "검토 플래그가 표시된 후보는 반드시 표시한다."
   - 좋은 예: "모든 반응물이 재고 전구체이거나 앞 단계 생성물인지 확인하였다." / "아래 조합은 성분끼리 반응한다."
+- **표 칸 안도 본문과 같은 규칙을 따른다.** 표에 지침 문장을 옮겨 적지 않는다.
+  - 나쁜 예: `| 재현성 | 같은 입력으로 다시 작성해도 결론이 같아야 한다. |`
+  - 좋은 예: `| 재현성 | AiZynthFinder 의 경로 집합과 적용 판정은 같은 입력에서 같았다. |`
 - 보고서의 마지막 문장까지 **"~하지 않는다", "~해야 한다", "~로 쓴다"로 끝나는 문장이 없는지** 확인한다. 있으면 관찰이나 판단을 서술하는 문장으로 바꾼다.
   - 나쁜 예: "서로 다른 모델의 점수를 비교하지 않는다."
   - 좋은 예: "세 모델의 점수는 정의가 서로 달라 같은 축에 두고 비교할 수 없다."
@@ -579,7 +613,7 @@ forward_step,id,reaction_class_ko,reactants,product,product_formula,atoms_lost,p
 ```csv
 route_index,n_steps,reaction_smiles,verdict,critic_notes
 1,1,,balance_check=Step S1: MISSING from precursors (present in product): none; SURPLUS in precursors (lost in the forward step): 1x Cl. The surplus Cl atom is chemically justified as the chloride leaving group eliminated during nucleophilic acyl substitution to form the amide bond. PASS.; is_satisfactory=True; status=ok,"Amide coupling of 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride with 4-methyl-N1-(4-(pyridin-3-yl)pyrimidin-2-yl)benzene-1,3-diamine"
-2,3,,status=review_failed,"Cross-coupling of N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide with 2-chloro-4-(pyridin-3-yl)pyrimidine / Amide coupling of 4-methylbenzene-1,3-diamine with 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride / Suzuki-Miyaura cross-coupling of 2,4-dichloropyrimidine with pyr"
+2,3,,status=review_failed,"Cross-coupling of N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide with 2-chloro-4-(pyridin-3-yl)pyrimidine / Amide coupling of 4-methylbenzene-1,3-diamine with 4-((4-methylpiperazin-1-yl)methyl)benzoyl chloride / Suzuki-Miyaura cross-coupling of 2,4-dichloropyrimidine with pyridin-3-ylboronic acid"
 3,1,,status=review_failed,Buchwald-Hartwig amination between 2-chloro-4-(pyridin-3-yl)pyrimidine and N-(5-amino-2-methylphenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide to forge the central C-N bond
 ```
 ## tables/yields.csv
